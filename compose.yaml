@@ -1,0 +1,103 @@
+name: habitloop
+
+x-app: &app
+  image: habitloop-app:local
+  build: .
+  init: true
+
+x-base: &base
+  HABITLOOP_MODE: local
+  PGHOST: postgres
+  PGDATABASE: habitloop
+  PGPASSWORD: habitloop
+  JOB_DATABASE_URL: postgresql://habitloop_jobs:habitloop@postgres:5432/habitloop
+  DYNAMODB_ENDPOINT: http://dynamodb:8000
+  ANALYTICS_TABLE: habitloop-analytics
+
+x-service: &service
+  <<: *app
+  restart: unless-stopped
+  depends_on:
+    setup: { condition: service_completed_successfully }
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 5s
+    timeout: 4s
+    retries: 24
+
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: habitloop
+      POSTGRES_PASSWORD: habitloop
+      POSTGRES_DB: habitloop
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U habitloop -d habitloop"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  dynamodb:
+    image: amazon/dynamodb-local:2.6.1
+    user: root
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/home/dynamodblocal/data"]
+    volumes: [dynamo-data:/home/dynamodblocal/data]
+  setup:
+    <<: *app
+    command: ["node", "backend/dist/setup.js"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      dynamodb: { condition: service_started }
+    environment: { <<: *base, PGUSER: habitloop, DEMO_SEED: "${DEMO_SEED:-true}" }
+  user:
+    <<: *service
+    environment: { <<: *base, SERVICE: user, PGUSER: habitloop_identity }
+  activity:
+    <<: *service
+    environment: { <<: *base, SERVICE: activity, PGUSER: habitloop_activity }
+  challenge:
+    <<: *service
+    environment: { <<: *base, SERVICE: challenge, PGUSER: habitloop_challenge }
+  integration:
+    <<: *service
+    environment: { <<: *base, SERVICE: integration, PGUSER: habitloop_integration }
+  analytics:
+    <<: *service
+    environment: { <<: *base, SERVICE: analytics, PGUSER: habitloop_analytics }
+  recommendation:
+    <<: *service
+    environment: { <<: *base, SERVICE: recommendation, PGUSER: habitloop_recommendation }
+  web:
+    <<: *app
+    restart: unless-stopped
+    command: ["node", "web/build/index.js"]
+    environment:
+      HABITLOOP_MODE: local
+      HOST: 0.0.0.0
+      PORT: "3000"
+      ORIGIN: "http://localhost:${WEB_PORT:-3000}"
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    depends_on:
+      user: { condition: service_healthy }
+      activity: { condition: service_healthy }
+      challenge: { condition: service_healthy }
+      integration: { condition: service_healthy }
+      analytics: { condition: service_healthy }
+      recommendation: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  demo:
+    <<: *app
+    profiles: [tools]
+    entrypoint: ["node", "backend/dist/demo.js"]
+    depends_on:
+      integration: { condition: service_healthy }
+    environment: { HABITLOOP_MODE: local }
+
+volumes:
+  pg-data:
+  dynamo-data:

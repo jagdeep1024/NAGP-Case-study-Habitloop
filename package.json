@@ -1,0 +1,28 @@
+{
+  "name": "habitloop",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "backend",
+    "web",
+    "infra"
+  ],
+  "scripts": {
+    "build": "npm run build -w @habitloop/backend && npm run build -w @habitloop/web && npm run build -w @habitloop/infra",
+    "check": "npm run build -w @habitloop/backend && npm run check -w @habitloop/web && npm run build -w @habitloop/infra",
+    "test": "npm run build -w @habitloop/backend && node --test tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "aws:check": "bash scripts/aws.sh check",
+    "aws:bootstrap": "bash scripts/aws.sh bootstrap",
+    "aws:deploy": "bash scripts/aws.sh deploy",
+    "test:compose": "node --test tests/compose/*.test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

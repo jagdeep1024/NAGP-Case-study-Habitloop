@@ -1,0 +1,19 @@
+node_modules/
+backend/dist/
+web/build/
+web/.svelte-kit/
+infra/dist/
+cdk.out/
+playwright-report/
+test-results/
+.env
+.aws.env
+*.tsbuildinfo
+infra/.lambda/
+
+# Private assignment materials and local evidence
+/jagdeep/
+/output/
+*.pem
+*.key
+.DS_Store
