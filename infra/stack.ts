@@ -369,17 +369,6 @@ export class Foundation extends Stack {
         messageBody: 'Forbidden',
       }),
     });
-    new cloudwatch.Alarm(this, 'OriginFailures', {
-      metric: alb.metrics.httpCodeTarget(elbv2.HttpCodeTarget.TARGET_5XX_COUNT),
-      threshold: 10,
-      evaluationPeriods: 2,
-      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
-    });
-    new cloudwatch.Alarm(this, 'OriginLatency', {
-      metric: alb.metrics.targetResponseTime({ statistic: 'p95' }),
-      threshold: 2, evaluationPeriods: 2,
-      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
-    });
 
     this.userPool = new cognito.UserPool(this, 'Users', {
       selfSignUpEnabled: true,
@@ -475,7 +464,9 @@ export class Foundation extends Stack {
     return {
       PGPASSWORD: ecs.Secret.fromSecretsManager(this.passwords[service]),
       INTERNAL_KEY: ecs.Secret.fromSecretsManager(this.privateToken),
-      TOKEN_KEY: ecs.Secret.fromSecretsManager(this.signer),
+      ...(service === 'user'
+        ? { TOKEN_KEY: ecs.Secret.fromSecretsManager(this.signer) }
+        : {}),
       ...(service === 'integration'
         ? { WEBHOOK_KEY: ecs.Secret.fromSecretsManager(this.deviceKey) }
         : {}),
@@ -545,6 +536,20 @@ export class Workloads extends Stack {
       }),
     });
     const observedAlb = apiOrigin ?? f.alb;
+    new cloudwatch.Alarm(this, 'ActiveOriginTarget5xxAlarm', {
+      metric: observedAlb.metrics.httpCodeTarget(elbv2.HttpCodeTarget.TARGET_5XX_COUNT, {
+        period: Duration.minutes(1), statistic: 'Sum',
+      }),
+      threshold: 5,
+      evaluationPeriods: 2,
+      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+    });
+    new cloudwatch.Alarm(this, 'ActiveOriginLatencyAlarm', {
+      metric: observedAlb.metrics.targetResponseTime({ statistic: 'p95', period: Duration.minutes(1) }),
+      threshold: 2,
+      evaluationPeriods: 3,
+      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+    });
     const dashboard = new cloudwatch.Dashboard(this, 'Operations', {
       dashboardName: `HabitLoop-${f.config.stage}`,
     });
@@ -682,6 +687,21 @@ export class Workloads extends Stack {
       eventPattern: { source: ['aws.ecs'], detailType: ['ECS Task State Change'], detail: { clusterArn: [f.cluster.clusterArn] } },
       targets: [new targets.CloudWatchLogGroup(taskEvents)],
     });
+    const unexpectedStops = new logs.MetricFilter(this, 'UnexpectedTaskStops', {
+      logGroup: taskEvents,
+      filterPattern: logs.FilterPattern.literal(
+        '{ ($.detail.lastStatus = "STOPPED") && ($.detail.group = %^service:.+%) && (($.detail.stopCode = "EssentialContainerExited") || ($.detail.stopCode = "TaskFailedToStart")) }',
+      ),
+      metricNamespace: `HabitLoop/${f.config.stage}`,
+      metricName: 'UnexpectedEcsTaskStops',
+      metricValue: '1',
+    }).metric({ statistic: 'Sum', period: Duration.minutes(1) });
+    new cloudwatch.Alarm(this, 'UnexpectedTaskStopAlarm', {
+      metric: unexpectedStops,
+      threshold: 1,
+      evaluationPeriods: 1,
+      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+    });
     dashboard.addWidgets(new cloudwatch.GraphWidget({
       title: 'Web compute', left: [frontend.metricCpuUtilization(), frontend.metricMemoryUtilization()],
     }));
@@ -693,6 +713,18 @@ export class Workloads extends Stack {
     if (f.config.deliveryMode === 'apigateway') {
       const api = apigateway.HttpApi.fromHttpApiAttributes(this, 'IngressApi', {
         httpApiId: f.config.domain.split('.')[0],
+      });
+      new cloudwatch.Alarm(this, 'HttpApi5xxAlarm', {
+        metric: api.metricServerError({ period: Duration.minutes(1), statistic: 'Sum' }),
+        threshold: 5,
+        evaluationPeriods: 2,
+        treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+      });
+      new cloudwatch.Alarm(this, 'HttpApiLatencyAlarm', {
+        metric: api.metricLatency({ period: Duration.minutes(1), statistic: 'p95' }),
+        threshold: 3000,
+        evaluationPeriods: 3,
+        treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
       });
       const link = new apigateway.VpcLink(this, 'ApiVpcLink', {
         vpc: f.vpc, subnets: privateApps, securityGroups: [f.apiVpcLinkSg!],
