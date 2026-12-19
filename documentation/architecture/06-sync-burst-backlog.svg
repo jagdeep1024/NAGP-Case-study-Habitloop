@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="599" viewBox="0 0 1120 599" role="img" aria-labelledby="title description">
+<title id="title">Modeled queue growth during a sync burst</title>
+<desc id="description">For five minutes, about 53 arrivals per second produce a backlog of approximately 4,000 events. When arrivals return to their modeled average of around 0.93 events per second, the queue drains in about 102 seconds. The graph represents an illustrative calculation.</desc>
+<defs><marker id="navy" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#27486E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#07685C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#55478F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#945113" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="muted" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#455A70" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1120" height="599" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="37" y="53" font-size="35" font-weight="700" fill="#172B41" text-anchor="start">Modeled queue growth during a sync burst</text>
+<text x="39" y="83" font-size="19" font-weight="400" fill="#455A70" text-anchor="start">Approximate pending events with a 40 events/s processing stage.</text>
+<path d="M40 105 L1080 105" fill="none" stroke="#D4DFE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="128" y="176" width="661.4285714285714" height="280" rx="0" fill="#F1EEFA" stroke="none" stroke-width="1.5"/>
+<path d="M128 456.0 L1054 456.0" fill="none" stroke="#D4DFE7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="462.0" font-size="18" font-weight="400" fill="#455A70" text-anchor="end">0</text>
+<path d="M128 386.0 L1054 386.0" fill="none" stroke="#D4DFE7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="392.0" font-size="18" font-weight="400" fill="#455A70" text-anchor="end">1,000</text>
+<path d="M128 316.0 L1054 316.0" fill="none" stroke="#D4DFE7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="322.0" font-size="18" font-weight="400" fill="#455A70" text-anchor="end">2,000</text>
+<path d="M128 246.0 L1054 246.0" fill="none" stroke="#D4DFE7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="252.0" font-size="18" font-weight="400" fill="#455A70" text-anchor="end">3,000</text>
+<path d="M128 176.0 L1054 176.0" fill="none" stroke="#D4DFE7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="182.0" font-size="18" font-weight="400" fill="#455A70" text-anchor="end">4,000</text>
+<path d="M128 456 L789.4285714285714 176 L1015.1293161814489 456 Z" fill="#B8DED3" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 456 L789.4285714285714 176 L1015.1293161814489 456 H1054" fill="none" stroke="#07685C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M789.4285714285714 172 V456" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<circle cx="789.4285714285714" cy="176" r="6.5" fill="#07685C" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="1015.1293161814489" cy="456" r="5.5" fill="#07685C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="803.4285714285714" y="180" font-size="22" font-weight="700" fill="#07685C" text-anchor="start">≈4,000 pending</text>
+<text x="128" y="148" font-size="19" font-weight="700" fill="#55478F" text-anchor="start">Five-minute burst · ≈53 arrivals/s</text>
+<text x="1054" y="148" font-size="19" font-weight="700" fill="#455A70" text-anchor="end">After burst · ≈0.93 arrivals/s</text>
+<text x="936" y="310" font-size="19" font-weight="700" fill="#07685C" text-anchor="start">Queue clears</text>
+<text x="936" y="334" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">after ≈102 s</text>
+<path d="M128 456 L1054 456" fill="none" stroke="#455A70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128.0 456 L128.0 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="128.0" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">0</text>
+<path d="M260.2857142857143 456 L260.2857142857143 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260.2857142857143" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">1</text>
+<path d="M392.57142857142856 456 L392.57142857142856 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="392.57142857142856" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">2</text>
+<path d="M524.8571428571429 456 L524.8571428571429 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="524.8571428571429" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">3</text>
+<path d="M657.1428571428571 456 L657.1428571428571 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="657.1428571428571" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">4</text>
+<path d="M789.4285714285714 456 L789.4285714285714 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="789.4285714285714" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">5</text>
+<path d="M921.7142857142857 456 L921.7142857142857 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="921.7142857142857" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">6</text>
+<path d="M1054.0 456 L1054.0 463" fill="none" stroke="#455A70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1054.0" y="485" font-size="18" font-weight="400" fill="#455A70" text-anchor="middle">7</text>
+<text x="591.0" y="524" font-size="19" font-weight="700" fill="#172B41" text-anchor="middle">Minutes since burst began</text>
+<rect x="40" y="545" width="1040" height="40" rx="8" fill="#E9F6F2" stroke="none" stroke-width="1.5"/>
+<text x="58" y="571" font-size="18" font-weight="700" fill="#07685C" text-anchor="start">Capacity to validate  ≥ 70 events/s through downstream stages</text>
+</g>
+</svg>

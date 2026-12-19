@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="617" viewBox="0 0 1120 617" role="img" aria-labelledby="title description">
+<title id="title">Where failed work is recovered</title>
+<desc id="description">EventBridge delivery failures use target dead-letter queues. Lambda execution errors use the on-failure destination after asynchronous retries. SQS worker failures use a worker-specific dead-letter queue. The operator investigates before replay through tenant, version and idempotency checks.</desc>
+<defs><marker id="navy" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#27486E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#07685C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#55478F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#945113" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="muted" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#455A70" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1120" height="617" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="37" y="53" font-size="35" font-weight="700" fill="#172B41" text-anchor="start">Where failed work is recovered</text>
+<text x="39" y="83" font-size="19" font-weight="400" fill="#455A70" text-anchor="start">Delivery, execution and consumption have distinct retry and failure destinations.</text>
+<path d="M40 105 L1080 105" fill="none" stroke="#D4DFE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M201 227 V279" fill="none" stroke="#945113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M201 374 V416 H560" fill="none" stroke="#27486E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 227 V279" fill="none" stroke="#945113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M560 374 V416 H560" fill="none" stroke="#27486E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 227 V279" fill="none" stroke="#945113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M919 374 V416 H560" fill="none" stroke="#27486E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 416 V438" fill="none" stroke="#27486E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#navy)"/>
+<circle cx="560" cy="416" r="4" fill="#27486E" stroke="none" stroke-width="2"/>
+<rect x="40" y="128" width="322" height="100" rx="13" fill="#F1EEFA" stroke="#DAD3EF" stroke-width="1.5"/>
+<g transform="translate(58 143) scale(0.95)">
+<path d="M12 5a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M4 17a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M20 17a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M12 9v5 M4 17v-3h16v3" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="162" font-size="21" font-weight="700" fill="#55478F" text-anchor="start">EventBridge delivery</text>
+<text x="58" y="189" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Target cannot accept an event</text>
+<text x="58" y="212" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">after delivery retries</text>
+<rect x="399" y="128" width="322" height="100" rx="13" fill="#F1EEFA" stroke="#DAD3EF" stroke-width="1.5"/>
+<g transform="translate(417 143) scale(0.95)">
+<path d="M5 3h4l6 15h4 M11 10l-6 8 M4 18h3" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="451" y="162" font-size="21" font-weight="700" fill="#55478F" text-anchor="start">Lambda execution</text>
+<text x="417" y="189" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Normalization errors exhaust</text>
+<text x="417" y="212" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">asynchronous retries</text>
+<rect x="758" y="128" width="322" height="100" rx="13" fill="#F1EEFA" stroke="#DAD3EF" stroke-width="1.5"/>
+<g transform="translate(776 143) scale(0.95)">
+<path d="M4 5h16 M4 12h16 M4 19h16 M7 3v4 M12 10v4 M17 17v4" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="810" y="162" font-size="21" font-weight="700" fill="#55478F" text-anchor="start">SQS worker execution</text>
+<text x="776" y="189" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Activity or Analytics exhausts</text>
+<text x="776" y="212" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">its receive attempts</text>
+<rect x="40" y="281" width="322" height="93" rx="13" fill="#FEF4E7" stroke="#F0D6B5" stroke-width="1.5"/>
+<g transform="translate(58 296) scale(0.95)">
+<path d="M12 3 2 20h20L12 3Z M12 9v4 M12 17h.01" fill="none" stroke="#945113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="315" font-size="19" font-weight="700" fill="#945113" text-anchor="start">Target dead-letter queue</text>
+<text x="58" y="342" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Failed EventBridge delivery</text>
+<rect x="399" y="281" width="322" height="93" rx="13" fill="#FEF4E7" stroke="#F0D6B5" stroke-width="1.5"/>
+<g transform="translate(417 296) scale(0.95)">
+<path d="M12 3 2 20h20L12 3Z M12 9v4 M12 17h.01" fill="none" stroke="#945113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="451" y="315" font-size="18" font-weight="700" fill="#945113" text-anchor="start">Lambda failure destination</text>
+<text x="417" y="342" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Failed asynchronous invocation</text>
+<rect x="758" y="281" width="322" height="93" rx="13" fill="#FEF4E7" stroke="#F0D6B5" stroke-width="1.5"/>
+<g transform="translate(776 296) scale(0.95)">
+<path d="M12 3 2 20h20L12 3Z M12 9v4 M12 17h.01" fill="none" stroke="#945113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="810" y="315" font-size="19" font-weight="700" fill="#945113" text-anchor="start">Worker dead-letter queue</text>
+<text x="776" y="342" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Failed Activity or Analytics work</text>
+<rect x="40" y="440" width="1040" height="85" rx="13" fill="#EAF1F8" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(59 460) scale(1)">
+<path d="M3 3v18h18 M7 16l4-5 4 2 5-6" fill="none" stroke="#27486E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="96" y="479" font-size="23" font-weight="700" fill="#172B41" text-anchor="start">Investigate first, then redrive through the owning path</text>
+<text x="59" y="508" font-size="17" font-weight="400" fill="#455A70" text-anchor="start">Use CloudWatch and the correlation ID to find the failed boundary and confirm the cause.</text>
+<path d="M560 526 V557" fill="none" stroke="#27486E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#navy)"/>
+<rect x="218" y="560" width="684" height="38" rx="10" fill="#E9F6F2" stroke="#B8DED3" stroke-width="1.5"/>
+<text x="560" y="585" font-size="17" font-weight="700" fill="#07685C" text-anchor="middle">Replay checks tenant scope, record version and duplicate processing</text>
+</g>
+</svg>

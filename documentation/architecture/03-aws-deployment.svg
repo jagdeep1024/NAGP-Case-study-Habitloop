@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="970" viewBox="0 0 1440 970" role="img" aria-labelledby="title description">
+  <title id="title">HabitLoop AWS network architecture</title>
+  <desc id="description">The demo design uses a generated regional API Gateway HTTPS endpoint, scoped Lambda retrieval of private S3 assets, and a private VPC-link integration to an ALB in two public subnets. Seven Fargate services and VPC-connected Lambda use private application subnets, one NAT gateway, and isolated PostgreSQL data subnets. Cognito provides managed authentication. EventBridge and SQS route events, DynamoDB holds projections, ECR holds images, Secrets Manager holds secrets, and CloudWatch monitors workloads.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L8 4.5 L0 9" fill="none" stroke="#315778" stroke-width="1.7"/></marker>
+    <marker id="event" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L8 4.5 L0 9" fill="none" stroke="#7655a5" stroke-width="1.7"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill:#173248; }
+      .title { font-size:32px;font-weight:700; }
+      .subtitle { font-size:17px;fill:#52677b; }
+      .heading { font-size:19px;font-weight:700; }
+      .label { font-size:16px;font-weight:700; }
+      .body { font-size:15px;fill:#3e586d; }
+      .small { font-size:13px;fill:#52677b; }
+      .box { fill:#fff;stroke:#b9cfde;stroke-width:1.5;rx:11; }
+      .line { fill:none;stroke:#315778;stroke-width:2;marker-end:url(#arrow); }
+      .event { fill:none;stroke:#7655a5;stroke-width:2;marker-end:url(#event); }
+    </style>
+  </defs>
+  <rect width="1440" height="970" fill="#fff"/>
+  <text x="40" y="48" class="title">HabitLoop AWS network architecture</text>
+  <text x="40" y="77" class="subtitle">Verified regional HTTPS demo · ap-south-1 (Mumbai) · two Availability Zones · 19 December 2026</text>
+  <path d="M40 96 H1400" stroke="#dbe5ea"/>
+  <!-- Edge -->
+  <rect x="40" y="119" width="228" height="83" class="box"/>
+  <text x="58" y="147" class="heading">Browser + wearable</text>
+  <text x="58" y="171" class="body">Session and signed events</text>
+  <path d="M269 160 H342" class="line"/>
+  <text x="284" y="148" class="small">HTTPS</text>
+  <rect x="344" y="119" width="320" height="83" rx="11" fill="#e5f4f0" stroke="#afd7ca"/>
+  <text x="364" y="147" class="heading">Amazon API Gateway</text>
+  <text x="364" y="171" class="body">Generated HTTPS · regional HTTP API</text>
+  <path d="M665 160 H731" class="line"/>
+  <rect x="734" y="119" width="258" height="83" class="box"/>
+  <text x="752" y="147" class="heading">Private S3 assets</text>
+  <text x="752" y="171" class="body">Asset-reader Lambda · scoped S3 access</text>
+  <path d="M268 184 H304 V224 H1042 V184 H1071" class="line"/>
+  <rect x="1074" y="119" width="326" height="83" class="box"/>
+  <text x="1093" y="147" class="heading">Amazon Cognito</text>
+  <text x="1093" y="171" class="body">Verified email · OAuth code + PKCE</text>
+  <!-- VPC -->
+  <rect x="40" y="250" width="952" height="644" rx="16" fill="#f7fafc" stroke="#aac4d5" stroke-width="2"/>
+  <text x="59" y="281" class="heading">VPC · 10.0.0.0/16</text>
+  <text x="711" y="281" class="small">Internet gateway attached to VPC</text>
+  <rect x="61" y="298" width="450" height="567" rx="9" fill="#edf2f6" stroke="#d5e1e8" stroke-dasharray="4 4"/>
+  <rect x="521" y="298" width="450" height="567" rx="9" fill="#edf2f6" stroke="#d5e1e8" stroke-dasharray="4 4"/>
+  <text x="75" y="320" class="label">ap-south-1a</text>
+  <text x="535" y="320" class="label">ap-south-1b</text>
+  <!-- public -->
+  <rect x="72" y="335" width="428" height="120" rx="9" fill="#dcecf7"/>
+  <rect x="532" y="335" width="428" height="120" rx="9" fill="#dcecf7"/>
+  <text x="87" y="354" class="label">Public subnet A</text>
+  <text x="547" y="354" class="label">Public subnet B</text>
+  <path d="M504 202 V365" class="line"/>
+  <text x="517" y="244" class="small">VPC link · restricted HTTP :80</text>
+  <rect x="296" y="369" width="466" height="61" class="box"/>
+  <text x="529" y="392" class="heading" text-anchor="middle">Internal Application Load Balancer</text>
+  <text x="529" y="413" class="small" text-anchor="middle">API Gateway VPC link SG only · HTTP :80</text>
+  <rect x="88" y="370" width="187" height="60" class="box"/>
+  <text x="105" y="391" class="label">NAT gateway</text>
+  <text x="105" y="412" class="small">One gateway · Elastic IP</text>
+  <!-- app -->
+  <rect x="72" y="470" width="428" height="211" rx="9" fill="#dff2ea"/>
+  <rect x="532" y="470" width="428" height="211" rx="9" fill="#dff2ea"/>
+  <text x="87" y="489" class="label">Private app subnet A</text>
+  <text x="547" y="489" class="label">Private app subnet B</text>
+  <path d="M221 526 H176 V430" class="line"/>
+  <path d="M529 430 V520" class="line"/>
+  <text x="550" y="457" class="small">Target groups · web :3000, webhook :8080</text>
+  <rect x="222" y="522" width="704" height="104" class="box"/>
+  <text x="241" y="548" class="heading">ECS Fargate cluster · private Cloud Map · Auto Scaling</text>
+  <text x="241" y="573" class="body">SvelteKit · User · Activity · Challenge · Integration · Analytics · Recommendation</text>
+  <text x="241" y="599" class="small">Seven services · initial desired count 1 each · ARM64 · no task public IP</text>
+  <rect x="222" y="640" width="704" height="31" rx="7" fill="#fff" stroke="#bcd9c9"/>
+  <text x="241" y="660" class="body">VPC-connected Lambda normalizer · application SG</text>
+  <!-- data -->
+  <rect x="72" y="697" width="428" height="155" rx="9" fill="#e5edf5"/>
+  <rect x="532" y="697" width="428" height="155" rx="9" fill="#e5edf5"/>
+  <text x="87" y="717" class="label">Isolated data subnet A</text>
+  <text x="547" y="717" class="label">Isolated data subnet B</text>
+  <path d="M369 626 V736" class="line"/>
+  <path d="M589 671 V736" class="line"/>
+  <text x="388" y="693" class="small">PostgreSQL TLS :5432 · app SG only</text>
+  <rect x="222" y="737" width="704" height="86" class="box"/>
+  <text x="241" y="765" class="heading">RDS PostgreSQL 17 · single-AZ demo instance</text>
+  <text x="241" y="789" class="body">Encrypted storage · service-specific database roles · private DB subnet group (A + B)</text>
+  <text x="241" y="809" class="small">Data NACL: TCP 5432 from app CIDRs + ephemeral return traffic + data peer traffic</text>
+  <!-- regional -->
+  <rect x="1014" y="250" width="386" height="644" rx="16" fill="#faf8fc" stroke="#d6c9e8" stroke-width="2"/>
+  <text x="1032" y="281" class="heading">Regional managed services</text>
+  <rect x="1032" y="299" width="350" height="83" rx="10" fill="#eee8f8" stroke="#dbcee9"/>
+  <text x="1050" y="325" class="heading">EventBridge custom bus</text>
+  <text x="1050" y="351" class="body">Partner receipt, normalized, activity,</text>
+  <text x="1050" y="370" class="body">habit and membership event rules</text>
+  <path d="M926 544 H1001 V340 H1032" class="event"/>
+  <path d="M1207 382 V404" class="event"/>
+  <rect x="1032" y="406" width="350" height="78" rx="10" fill="#eee8f8" stroke="#dbcee9"/>
+  <text x="1050" y="432" class="heading">Amazon SQS</text>
+  <text x="1050" y="457" class="body">Activity + Analytics queues · DLQs</text>
+  <path d="M1032 443 H1001 V570 H926" class="event"/>
+  <path d="M1032 356 H1007 V655 H926" class="event" stroke-dasharray="5 4"/>
+  <rect x="1032" y="506" width="350" height="74" class="box"/>
+  <text x="1050" y="534" class="heading">DynamoDB · on-demand</text>
+  <text x="1050" y="559" class="body">Member projection + cohort contributions</text>
+  <rect x="1032" y="596" width="350" height="74" class="box"/>
+  <text x="1050" y="624" class="heading">Private ECR</text>
+  <text x="1050" y="649" class="body">Immutable ARM64 releases</text>
+  <rect x="1032" y="686" width="350" height="74" class="box"/>
+  <text x="1050" y="714" class="heading">Secrets Manager</text>
+  <text x="1050" y="739" class="body">Database credentials, signing keys</text>
+  <rect x="1032" y="776" width="350" height="74" class="box"/>
+  <text x="1050" y="804" class="heading">CloudWatch</text>
+  <text x="1050" y="829" class="body">Logs, dashboards, metrics + alarms</text>
+  <path d="M926 603 H1018 V544 H1032" class="line" stroke-dasharray="4 3"/>
+  <text x="40" y="925" class="body">Verified: internal ALB in public subnets accepts VPC-link SG only; private ECS targets. Legacy internet-facing ALB retained, SG restricted.</text>
+  <text x="40" y="947" class="small">Private S3 hosts the immutable frontend; the regional endpoint serves assets with cache headers. Global edge caching is a documented limitation.</text>
+</svg>

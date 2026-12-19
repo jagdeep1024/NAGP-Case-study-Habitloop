@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="663" viewBox="0 0 1120 663" role="img" aria-labelledby="title description">
+<title id="title">Service boundaries and data ownership</title>
+<desc id="description">The member reaches SvelteKit and six services inside the active tenant context. A partner webhook reaches Integration. RDS owns working records, EventBridge and SQS carry changes, and DynamoDB serves derived analytics.</desc>
+<defs><marker id="navy" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#27486E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#07685C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#55478F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#945113" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="muted" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#455A70" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1120" height="663" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="37" y="53" font-size="35" font-weight="700" fill="#172B41" text-anchor="start">Service boundaries and data ownership</text>
+<text x="39" y="83" font-size="19" font-weight="400" fill="#455A70" text-anchor="start">SvelteKit calls private APIs. Committed changes feed event-driven workers.</text>
+<path d="M40 105 L1080 105" fill="none" stroke="#D4DFE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="233" width="1040" height="300" rx="17" fill="#F6F8FA" stroke="#D4DFE7" stroke-width="1.5"/>
+<text x="62" y="264" font-size="16" font-weight="700" fill="#27486E" text-anchor="start">Private services · verified tenant context</text>
+<path d="M286 161 H341" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M530 196 V230" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M946 196 V278" fill="none" stroke="#55478F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<text x="963" y="224" font-size="16" font-weight="700" fill="#55478F" text-anchor="start">Webhook</text>
+<rect x="40" y="126" width="246" height="70" rx="13" fill="#E9F6F2" stroke="#B8DED3" stroke-width="1.5"/>
+<g transform="translate(58 141) scale(0.95)">
+<path d="M12 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8z M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="160" font-size="22" font-weight="700" fill="#07685C" text-anchor="start">Member</text>
+<rect x="345" y="126" width="368" height="70" rx="13" fill="#E9F6F2" stroke="#B8DED3" stroke-width="1.5"/>
+<g transform="translate(363 141) scale(0.95)">
+<path d="M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01 M9 14l2 2 4-4" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="397" y="160" font-size="22" font-weight="700" fill="#07685C" text-anchor="start">SvelteKit server</text>
+<rect x="815" y="126" width="265" height="70" rx="13" fill="#F1EEFA" stroke="#DAD3EF" stroke-width="1.5"/>
+<g transform="translate(833 141) scale(0.95)">
+<path d="M8 3h8l1 4 M8 21h8l1-4 M7 7h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z M12 9v3l2 1" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="867" y="160" font-size="22" font-weight="700" fill="#55478F" text-anchor="start">Partner provider</text>
+<rect x="62" y="281" width="324" height="104" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(80 296) scale(0.95)">
+<path d="M12 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8z M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" fill="none" stroke="#27486E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="114" y="315" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">User</text>
+<text x="80" y="342" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Identity and membership</text>
+<rect x="398" y="281" width="324" height="104" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(416 296) scale(0.95)">
+<path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="450" y="315" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Activity</text>
+<text x="416" y="342" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Habits, logs and credit</text>
+<rect x="734" y="281" width="324" height="104" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(752 296) scale(0.95)">
+<path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.5-5.8l-2 2 M14 11a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.5 5.8l2-2" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="786" y="315" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Integration</text>
+<text x="752" y="342" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Connections and receipts</text>
+<rect x="62" y="400" width="324" height="104" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(80 415) scale(0.95)">
+<path d="M5 22V3 M5 4c5-5 9 4 15 0v11c-6 4-10-5-15 0" fill="none" stroke="#27486E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="114" y="434" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Challenge</text>
+<text x="80" y="461" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Invites, rules and participation</text>
+<rect x="398" y="400" width="324" height="104" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(416 415) scale(0.95)">
+<path d="M3 3v18h18 M7 16l4-5 4 2 5-6" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="450" y="434" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Analytics</text>
+<text x="416" y="461" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Streaks and progress views</text>
+<rect x="734" y="400" width="324" height="104" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(752 415) scale(0.95)">
+<path d="M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18z M12 7v5l3 2" fill="none" stroke="#27486E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="786" y="434" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Recommendation</text>
+<text x="752" y="461" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Timing and frequency</text>
+<rect x="40" y="553" width="330" height="84" rx="13" fill="#EAF1F8" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(58 568) scale(0.95)">
+<path d="M3 6c0-4 18-4 18 0s-18 4-18 0Z M3 6v12c0 4 18 4 18 0V6 M3 12c0 4 18 4 18 0" fill="none" stroke="#27486E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="587" font-size="22" font-weight="700" fill="#27486E" text-anchor="start">RDS PostgreSQL</text>
+<text x="58" y="614" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Records and outboxes</text>
+<rect x="395" y="553" width="330" height="84" rx="13" fill="#F1EEFA" stroke="#DAD3EF" stroke-width="1.5"/>
+<g transform="translate(413 568) scale(0.95)">
+<path d="M12 5a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M4 17a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M20 17a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M12 9v5 M4 17v-3h16v3" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="447" y="587" font-size="22" font-weight="700" fill="#55478F" text-anchor="start">EventBridge + SQS</text>
+<text x="413" y="614" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Event routing and queues</text>
+<rect x="750" y="553" width="330" height="84" rx="13" fill="#E9F6F2" stroke="#B8DED3" stroke-width="1.5"/>
+<g transform="translate(768 568) scale(0.95)">
+<path d="M3 6c0-4 18-4 18 0s-18 4-18 0Z M3 6v12c0 4 18 4 18 0V6 M3 12c0 4 18 4 18 0" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="802" y="587" font-size="22" font-weight="700" fill="#07685C" text-anchor="start">DynamoDB</text>
+<text x="768" y="614" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Analytics read models</text>
+</g>
+</svg>

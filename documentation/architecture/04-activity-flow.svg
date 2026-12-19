@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="735" viewBox="0 0 1120 735" role="img" aria-labelledby="title description">
+<title id="title">From a walk to updated progress</title>
+<desc id="description">A manual log reaches Activity directly. A signed partner notification is stored in Integration RDS, normalized by Lambda and delivered from the Integration outbox through EventBridge and the Activity SQS queue. Activity commits the log and outbox. Analytics updates DynamoDB and the dashboard refreshes after the projection.</desc>
+<defs><marker id="navy" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#27486E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#07685C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#55478F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#945113" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="muted" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#455A70" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1120" height="735" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="37" y="53" font-size="35" font-weight="700" fill="#172B41" text-anchor="start">From a walk to updated progress</text>
+<text x="39" y="83" font-size="19" font-weight="400" fill="#455A70" text-anchor="start">Manual and wearable activity converge on one authoritative write path.</text>
+<path d="M40 105 L1080 105" fill="none" stroke="#D4DFE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="139" font-size="16" font-weight="700" fill="#07685C" text-anchor="start">Manual log</text>
+<text x="373" y="139" font-size="16" font-weight="700" fill="#55478F" text-anchor="start">Wearable event</text>
+<rect x="355" y="148" width="725" height="254" rx="15" fill="#F1EEFA" stroke="none" stroke-width="1.5"/>
+<path d="M182 252 V281" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M182 384 V430" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M704 203 H743" fill="none" stroke="#55478F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M908 252 V281" fill="none" stroke="#55478F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M748 337 H708" fill="none" stroke="#55478F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M550 384 V430" fill="none" stroke="#55478F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M178 528 V595" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M552 528 V595" fill="none" stroke="#55478F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M705 646 H744" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="197" y="567" font-size="16" font-weight="700" fill="#07685C" text-anchor="start">Manual confirmation</text>
+<text x="568" y="567" font-size="16" font-weight="700" fill="#55478F" text-anchor="start">EventBridge → Analytics SQS</text>
+<rect x="40" y="155" width="286" height="98" rx="13" fill="#E9F6F2" stroke="#B8DED3" stroke-width="1.5"/>
+<g transform="translate(58 170) scale(0.95)">
+<path d="M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01 M9 14l2 2 4-4" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="189" font-size="22" font-weight="700" fill="#07685C" text-anchor="start">Log a walk</text>
+<text x="58" y="216" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Member submits in SvelteKit</text>
+<rect x="40" y="284" width="286" height="100" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(58 299) scale(0.95)">
+<path d="M6 10h12v11H6z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3" fill="none" stroke="#27486E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="318" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Scoped Activity API</text>
+<text x="58" y="345" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Checks member and habit</text>
+<rect x="373" y="155" width="332" height="98" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(391 170) scale(0.95)">
+<path d="M8 3h8l1 4 M8 21h8l1-4 M7 7h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z M12 9v3l2 1" fill="none" stroke="#27486E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="425" y="189" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Signed notification</text>
+<text x="391" y="216" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Partner calls Integration</text>
+<rect x="748" y="155" width="314" height="98" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(766 170) scale(0.95)">
+<path d="M3 6c0-4 18-4 18 0s-18 4-18 0Z M3 6v12c0 4 18 4 18 0V6 M3 12c0 4 18 4 18 0" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="800" y="189" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Commit receipt</text>
+<text x="766" y="216" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">RDS inbox and outbox</text>
+<text x="766" y="239" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Acknowledge after commit</text>
+<rect x="748" y="284" width="314" height="100" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(766 299) scale(0.95)">
+<path d="M5 3h4l6 15h4 M11 10l-6 8 M4 18h3" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="800" y="318" font-size="20" font-weight="700" fill="#172B41" text-anchor="start">Normalize with Lambda</text>
+<text x="766" y="345" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">EventBridge invokes Lambda</text>
+<text x="766" y="368" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Save result and outbox</text>
+<rect x="373" y="284" width="332" height="100" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(391 299) scale(0.95)">
+<path d="M4 5h16 M4 12h16 M4 19h16 M7 3v4 M12 10v4 M17 17v4" fill="none" stroke="#55478F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="425" y="318" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">Queue Activity work</text>
+<text x="391" y="345" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Outbox relay → EventBridge</text>
+<text x="391" y="368" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">EventBridge → Activity SQS</text>
+<rect x="40" y="432" width="1040" height="96" rx="14" fill="#E9F6F2" stroke="#B8DED3" stroke-width="1.5"/>
+<g transform="translate(60 450) scale(1)">
+<path d="M3 6c0-4 18-4 18 0s-18 4-18 0Z M3 6v12c0 4 18 4 18 0V6 M3 12c0 4 18 4 18 0" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="99" y="473" font-size="26" font-weight="700" fill="#07685C" text-anchor="start">Activity commits the canonical log and outbox</text>
+<text x="60" y="506" font-size="19" font-weight="400" fill="#455A70" text-anchor="start">Apply day-credit rules once and publish the committed activity event.</text>
+<rect x="40" y="599" width="286" height="100" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(58 614) scale(0.95)">
+<path d="M4 12l5 5L20 6" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="92" y="633" font-size="20" font-weight="700" fill="#172B41" text-anchor="start">Show saved activity</text>
+<text x="58" y="660" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Derived totals may still</text>
+<text x="58" y="683" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">be updating.</text>
+<rect x="373" y="599" width="332" height="100" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(391 614) scale(0.95)">
+<path d="M3 3v18h18 M7 16l4-5 4 2 5-6" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="425" y="633" font-size="20" font-weight="700" fill="#172B41" text-anchor="start">Update the read models</text>
+<text x="391" y="660" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Analytics applies challenge rules</text>
+<text x="391" y="683" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">and writes to DynamoDB.</text>
+<rect x="748" y="599" width="332" height="100" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<g transform="translate(766 614) scale(0.95)">
+<path d="M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01 M9 14l2 2 4-4" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="800" y="633" font-size="20" font-weight="700" fill="#172B41" text-anchor="start">Refresh the dashboard</text>
+<text x="766" y="660" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Return the streak, challenge</text>
+<text x="766" y="683" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">progress and summary time.</text>
+</g>
+</svg>

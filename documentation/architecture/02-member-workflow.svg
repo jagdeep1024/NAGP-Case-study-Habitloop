@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 1120 764" role="img" aria-labelledby="title description">
+<title id="title">Member workflow and screen wireframes</title>
+<desc id="description">Five conceptual screen panels show Mira choosing a community, logging a walk, accepting a challenge invitation, viewing wearable sync, and applying a suggested time.</desc>
+<defs><marker id="navy" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#27486E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#07685C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#55478F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#945113" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="muted" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#455A70" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1120" height="764" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="37" y="53" font-size="35" font-weight="700" fill="#172B41" text-anchor="start">Member workflow and screen wireframes</text>
+<text x="39" y="83" font-size="19" font-weight="400" fill="#455A70" text-anchor="start">Onboarding opens the dashboard, which links to challenges, integrations and recommendations.</text>
+<path d="M40 105 L1080 105" fill="none" stroke="#D4DFE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 230 H395" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M726 230 H755" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M560 396 V429 H378" fill="none" stroke="#07685C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 429 H742" fill="none" stroke="#07685C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 429 V465" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M742 429 V465" fill="none" stroke="#07685C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<circle cx="560" cy="429" r="4.5" fill="#07685C" stroke="none" stroke-width="2"/>
+<rect x="40" y="127" width="322" height="268" rx="14" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<rect x="41" y="128" width="320" height="52" rx="13" fill="#F6F8FA" stroke="none" stroke-width="1.5"/>
+<path d="M41 179 L361 179" fill="none" stroke="#D4DFE7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(55 142) scale(0.9)">
+<path d="M12 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8z M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="86" y="161" font-size="21" font-weight="700" fill="#172B41" text-anchor="start">Onboarding</text>
+<rect x="399" y="127" width="322" height="268" rx="14" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<rect x="400" y="128" width="320" height="52" rx="13" fill="#F6F8FA" stroke="none" stroke-width="1.5"/>
+<path d="M400 179 L720 179" fill="none" stroke="#D4DFE7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(414 142) scale(0.9)">
+<path d="M3 3v18h18 M7 16l4-5 4 2 5-6" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="445" y="161" font-size="21" font-weight="700" fill="#172B41" text-anchor="start">Dashboard</text>
+<rect x="758" y="127" width="322" height="268" rx="14" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<rect x="759" y="128" width="320" height="52" rx="13" fill="#F6F8FA" stroke="none" stroke-width="1.5"/>
+<path d="M759 179 L1079 179" fill="none" stroke="#D4DFE7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(773 142) scale(0.9)">
+<path d="M5 22V3 M5 4c5-5 9 4 15 0v11c-6 4-10-5-15 0" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="804" y="161" font-size="21" font-weight="700" fill="#172B41" text-anchor="start">Challenges</text>
+<text x="57" y="207" font-size="16" font-weight="700" fill="#455A70" text-anchor="start">Community</text>
+<rect x="57" y="215" width="288" height="35" rx="6" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<text x="68" y="238" font-size="17" font-weight="400" fill="#172B41" text-anchor="start">Northside Walkers</text>
+<path d="M321 229 l5 5 5-5" fill="none" stroke="#07685C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="279" font-size="16" font-weight="700" fill="#455A70" text-anchor="start">Time zone</text>
+<rect x="57" y="287" width="288" height="35" rx="6" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<text x="68" y="310" font-size="17" font-weight="400" fill="#172B41" text-anchor="start">America/New_York</text>
+<path d="M321 301 l5 5 5-5" fill="none" stroke="#07685C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="57" y="342" width="177" height="34" rx="7" fill="#07685C" stroke="none" stroke-width="1.5"/>
+<text x="145.5" y="365" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Continue to setup</text>
+<text x="415" y="208" font-size="20" font-weight="700" fill="#172B41" text-anchor="start">Daily walk</text>
+<g transform="translate(416 218) scale(0.7)">
+<path d="M4 12l5 5L20 6" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="438" y="233" font-size="17" font-weight="400" fill="#07685C" text-anchor="start">Saved at 7:15 a.m.</text>
+<rect x="415" y="248" width="290" height="69" rx="9" fill="#EAF1F8" stroke="none" stroke-width="1.5"/>
+<text x="428" y="274" font-size="18" font-weight="700" fill="#172B41" text-anchor="start">Streak  1 day</text>
+<text x="428" y="300" font-size="17" font-weight="400" fill="#455A70" text-anchor="start">Challenge  1 / 30 days</text>
+<text x="692" y="274" font-size="16" font-weight="700" fill="#27486E" text-anchor="end">Updating</text>
+<rect x="415" y="342" width="112" height="34" rx="7" fill="#07685C" stroke="none" stroke-width="1.5"/>
+<text x="471.0" y="365" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Log a walk</text>
+<rect x="537" y="342" width="98" height="34" rx="7" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<text x="586.0" y="365" font-size="16" font-weight="700" fill="#07685C" text-anchor="middle">Refresh</text>
+<text x="774" y="208" font-size="19" font-weight="700" fill="#172B41" text-anchor="start">Northside 30-Day Walk</text>
+<text x="774" y="234" font-size="17" font-weight="400" fill="#455A70" text-anchor="start">Invite only · 1 point per day</text>
+<rect x="774" y="251" width="126" height="34" rx="7" fill="#07685C" stroke="none" stroke-width="1.5"/>
+<text x="837.0" y="274" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Accept invite</text>
+<path d="M774 303 L1064 303" fill="none" stroke="#D4DFE7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="774" y="332" font-size="18" font-weight="700" fill="#172B41" text-anchor="start">Weekend Walk Club</text>
+<text x="774" y="357" font-size="17" font-weight="400" fill="#455A70" text-anchor="start">Open to community members</text>
+<rect x="217" y="469" width="322" height="268" rx="14" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<rect x="218" y="470" width="320" height="52" rx="13" fill="#F6F8FA" stroke="none" stroke-width="1.5"/>
+<path d="M218 521 L538 521" fill="none" stroke="#D4DFE7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(232 484) scale(0.9)">
+<path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.5-5.8l-2 2 M14 11a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.5 5.8l2-2" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="263" y="503" font-size="21" font-weight="700" fill="#172B41" text-anchor="start">Integrations</text>
+<rect x="581" y="469" width="322" height="268" rx="14" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<rect x="582" y="470" width="320" height="52" rx="13" fill="#F6F8FA" stroke="none" stroke-width="1.5"/>
+<path d="M582 521 L902 521" fill="none" stroke="#D4DFE7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(596 484) scale(0.9)">
+<path d="M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18z M12 7v5l3 2" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="627" y="503" font-size="21" font-weight="700" fill="#172B41" text-anchor="start">Recommendations</text>
+<text x="233" y="553" font-size="19" font-weight="700" fill="#172B41" text-anchor="start">Wearable partner</text>
+<circle cx="239" cy="574" r="4.5" fill="#07685C" stroke="none" stroke-width="2"/>
+<text x="251" y="580" font-size="17" font-weight="700" fill="#07685C" text-anchor="start">Connected</text>
+<text x="233" y="609" font-size="17" font-weight="400" fill="#455A70" text-anchor="start">Walking activity only</text>
+<text x="233" y="634" font-size="17" font-weight="400" fill="#455A70" text-anchor="start">Last sync  7:19 a.m.</text>
+<rect x="233" y="677" width="145" height="34" rx="7" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<text x="305.5" y="700" font-size="16" font-weight="700" fill="#07685C" text-anchor="middle">View permissions</text>
+<rect x="389" y="677" width="109" height="34" rx="7" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<text x="443.5" y="700" font-size="16" font-weight="700" fill="#07685C" text-anchor="middle">Disconnect</text>
+<text x="597" y="553" font-size="19" font-weight="700" fill="#172B41" text-anchor="start">Try a 7:15 a.m. walk</text>
+<text x="597" y="580" font-size="16" font-weight="400" fill="#455A70" text-anchor="start">Completed / scheduled</text>
+<text x="597" y="610" font-size="17" font-weight="400" fill="#172B41" text-anchor="start">Morning</text>
+<rect x="681" y="598" width="130" height="10" rx="5" fill="#EAF1F8" stroke="none" stroke-width="1.5"/>
+<rect x="681" y="598" width="97.5" height="10" rx="5" fill="#07685C" stroke="none" stroke-width="1.5"/>
+<text x="878" y="610" font-size="17" font-weight="700" fill="#172B41" text-anchor="end">6 / 8</text>
+<text x="597" y="639" font-size="17" font-weight="400" fill="#172B41" text-anchor="start">Evening</text>
+<rect x="681" y="627" width="130" height="10" rx="5" fill="#EAF1F8" stroke="none" stroke-width="1.5"/>
+<rect x="681" y="627" width="48.75" height="10" rx="5" fill="#27486E" stroke="none" stroke-width="1.5"/>
+<text x="878" y="639" font-size="17" font-weight="700" fill="#172B41" text-anchor="end">3 / 8</text>
+<rect x="597" y="677" width="142" height="34" rx="7" fill="#07685C" stroke="none" stroke-width="1.5"/>
+<text x="668.0" y="700" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Apply 7:15 a.m.</text>
+<rect x="751" y="677" width="102" height="34" rx="7" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
+<text x="802.0" y="700" font-size="16" font-weight="700" fill="#07685C" text-anchor="middle">Dismiss</text>
+</g>
+</svg>
