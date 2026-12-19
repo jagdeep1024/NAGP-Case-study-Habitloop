@@ -1,6 +1,6 @@
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHash, createPrivateKey, createPublicKey, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { Pool, type PoolClient } from 'pg';
-import { jwtVerify, SignJWT } from 'jose';
+import { importJWK, jwtVerify, SignJWT } from 'jose';
 import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 
@@ -32,8 +32,16 @@ export function setting(name: string, local?: string) {
 
 export const internalKey = () => setting('INTERNAL_KEY', 'habitloop-local-private-channel-v1');
 export const webhookKey = () => setting('WEBHOOK_KEY', 'habitloop-local-simulated-provider-v1');
-const tokenKey = () =>
-  new TextEncoder().encode(setting('TOKEN_KEY', 'habitloop-local-user-signing-key-32-bytes'));
+const tokenSeed = () => {
+  if (!serviceIsUser()) throw new Error('Only the user service can access TOKEN_KEY.');
+  return createHash('sha256').update(setting('TOKEN_KEY')).digest();
+};
+const tokenPrivateKey = () => createPrivateKey({
+  key: Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), tokenSeed()]),
+  format: 'der', type: 'pkcs8',
+});
+const tokenPublicKey = () => createPublicKey(tokenPrivateKey());
+export const tokenPublicJwk = () => tokenPublicKey().export({ format: 'jwk' });
 export const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 export const opaque = () => randomBytes(32).toString('base64url');
 export const equals = (a: string, b: string) => {
@@ -95,21 +103,44 @@ const scope = z.object({
 export type Scope = z.infer<typeof scope>;
 export async function token(context: Scope) {
   return new SignJWT(context)
-    .setProtectedHeader({ alg: 'HS256' })
+    .setProtectedHeader({ alg: 'EdDSA' })
     .setIssuer('habitloop-user')
     .setAudience('habitloop-service')
     .setIssuedAt()
     .setExpirationTime('2m')
-    .sign(tokenKey());
+    .sign(tokenPrivateKey());
 }
+let verificationKey: Promise<Awaited<ReturnType<typeof importJWK>>> | undefined;
+let verificationExpires = 0;
+async function publicVerificationKey() {
+  if (serviceIsUser()) return tokenPublicKey();
+  if (!verificationKey || Date.now() >= verificationExpires) {
+    verificationExpires = Date.now() + 60_000;
+    verificationKey = fetch(endpoint('user') + '/internal/token-key', {
+      headers: { 'x-habitloop-internal': internalKey() },
+      signal: AbortSignal.timeout(3000),
+    }).then(async (response) => {
+      if (!response.ok) throw new Error('Token verification key unavailable');
+      const value = await response.json() as { publicKey?: Record<string, unknown> };
+      if (!value.publicKey || value.publicKey.kty !== 'OKP' || value.publicKey.crv !== 'Ed25519' || value.publicKey.alg !== 'EdDSA')
+        throw new Error('Token verification key is invalid');
+      return await importJWK(value.publicKey, 'EdDSA');
+    }).catch((error) => { verificationKey = undefined; throw error; });
+  }
+  return verificationKey;
+}
+function serviceIsUser() { return process.env.SERVICE === 'user'; }
 export async function actor(req: FastifyRequest): Promise<Scope> {
+  let key: Awaited<ReturnType<typeof publicVerificationKey>>;
+  try { key = await publicVerificationKey(); }
+  catch { throw new Fault(503, 'Sign-in verification is temporarily unavailable.'); }
   try {
     const authorization = req.headers.authorization;
     if (!authorization?.startsWith('Bearer ')) throw new Error('Missing token');
-    const { payload } = await jwtVerify(authorization.slice(7), tokenKey(), {
+    const { payload } = await jwtVerify(authorization.slice(7), key, {
       issuer: 'habitloop-user',
       audience: 'habitloop-service',
-      algorithms: ['HS256'],
+      algorithms: ['EdDSA'],
     });
     return scope.parse(payload);
   } catch {

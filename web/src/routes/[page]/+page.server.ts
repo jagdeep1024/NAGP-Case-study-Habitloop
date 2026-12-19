@@ -73,6 +73,7 @@ export const actions: Actions = {
         body: {
           session: cookies.get(SESSION),
           tenant: str(input, 'tenant') || undefined,
+          invite: str(input, 'invite') || undefined,
           community: str(input, 'community') || undefined,
           zone: str(input, 'zone'),
         },
@@ -82,7 +83,7 @@ export const actions: Actions = {
     }
     redirect(
       303,
-      locals.session.access || str(input, 'tenant') || str(input, 'community')
+      locals.session.access || str(input, 'tenant') || str(input, 'community') || str(input, 'invite')
         ? '/dashboard'
         : '/onboarding',
     );
@@ -183,6 +184,15 @@ export const actions: Actions = {
         body: { email: str(form, 'email') },
       });
       return { message: 'Invitation sent.' };
+    } catch (error) {
+      return actionFailure(error);
+    }
+  },
+  communityInvite: async ({ locals }) => {
+    const access = requireActive(locals);
+    try {
+      const result = await api<{ code: string; expiresInDays: number }>('user', '/community-invites', { access, body: {} });
+      return { message: `Community invitation code (valid ${result.expiresInDays} days): ${result.code}` };
     } catch (error) {
       return actionFailure(error);
     }

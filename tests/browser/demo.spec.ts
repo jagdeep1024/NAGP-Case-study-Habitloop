@@ -47,10 +47,17 @@ test('walking challenge, simulated sync and recommendation', async ({ page }) =>
     )
     .toBe(1);
 
-  await page.getByRole('link', { name: 'Integrations', exact: true }).click();
+  await page.goto('/integrations');
+  await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('heading', { name: 'Simulated wearable' })).toBeVisible();
+  const habitSelector = page.getByLabel('Import walks to');
   const disconnect = page.getByRole('button', { name: 'Disconnect', exact: true });
-  if (await disconnect.isVisible()) await disconnect.click();
-  await page.getByLabel('Import walks to').selectOption({ label: name });
+  if (await disconnect.isVisible()) {
+    await disconnect.click();
+    await expect(disconnect).toBeHidden();
+  }
+  await expect(habitSelector).toBeVisible();
+  await habitSelector.selectOption({ label: name });
   await page.getByRole('button', { name: 'Connect wearable' }).click();
   await page.getByRole('button', { name: 'Allow walking activity' }).click();
   const account = (await page.locator('pre').textContent())?.match(/--account (\S+)/)?.[1];
@@ -193,6 +200,35 @@ test('registration, missed validation and wearable corrections restore day statu
   await expectStatus('Completed');
   await deliver(4, 35, 'delete');
   await expectStatus('Missed');
+});
+
+test('organizer community code enrolls a new member who can join a community challenge', async ({ page }) => {
+  const email = `invite-${randomUUID()}@habitloop.test`;
+  await page.goto('/login');
+  await page.getByLabel('Email').fill('mira@habitloop.test');
+  await page.getByLabel('Password').fill('habitloop-demo');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.getByRole('link', { name: 'Challenges', exact: true }).click();
+  await page.getByRole('button', { name: 'Generate community invitation code' }).click();
+  const code = (await page.getByRole('status').textContent())?.match(/: ([A-Za-z0-9_-]{40,})$/)?.[1];
+  expect(code).toBeTruthy();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('button', { name: 'Create an account' })).toBeVisible();
+
+  await page.goto('/login');
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Invited member');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill('habitloop-demo');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByLabel('Community invitation code').fill(code!);
+  await page.getByLabel('Community invite zone').fill('Asia/Kolkata');
+  await page.getByRole('button', { name: 'Join community' }).click();
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+  await page.getByRole('link', { name: 'Challenges', exact: true }).click();
+  const openChallenge = page.locator('hl-challenge').filter({ hasText: 'Northside Walking Club' });
+  await openChallenge.getByRole('button', { name: 'Join challenge' }).click();
+  await expect(openChallenge.getByText('Joined', { exact: true })).toBeVisible();
 });
 
 test('tenant discovery and invite actions are scoped', async ({ page }) => {

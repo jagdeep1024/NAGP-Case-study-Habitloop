@@ -55,6 +55,14 @@
   </header>
   <section class="panel narrow">
     <form method="POST" action="?/onboarding" use:enhance>
+      <h2>Join with an invitation</h2>
+      <label>Community invitation code <input name="invite" autocomplete="off" minlength="32" maxlength="64" required /></label>
+      <label>Community invite zone <input name="zone" value={data.zone} placeholder="America/New_York" required /></label>
+      <button type="submit">Join community</button>
+    </form>
+    <hr />
+    <form method="POST" action="?/onboarding" use:enhance>
+      <h2>Set up a community</h2>
       {#if data.tenants?.length}
         <label>
           Community
@@ -65,9 +73,7 @@
       {:else}
         <label>Community name <input name="community" required minlength="2" maxlength="70" /></label>
       {/if}
-      <label>
-        Time zone <input name="zone" value={data.zone} placeholder="America/New_York" required />
-      </label>
+      <label>Time zone <input name="zone" value={data.zone} placeholder="America/New_York" required /></label>
       <button type="submit">Continue</button>
     </form>
   </section>
@@ -242,6 +248,11 @@
   </div>
   {#if data.organizer}
     <section class="panel narrow">
+      <h2>Invite someone to your community</h2>
+      <p>Generate a one time code and share it with the person. It expires in seven days.</p>
+      <form method="POST" action="?/communityInvite" use:enhance>
+        <button class="secondary" type="submit">Generate community invitation code</button>
+      </form>
       <h2>Create a challenge</h2>
       <form method="POST" action="?/createChallenge" use:enhance>
         <label>Name <input name="name" required maxlength="90" /></label>

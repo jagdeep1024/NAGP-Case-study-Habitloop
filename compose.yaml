@@ -52,7 +52,7 @@ services:
     environment: { <<: *base, PGUSER: habitloop, DEMO_SEED: "${DEMO_SEED:-true}" }
   user:
     <<: *service
-    environment: { <<: *base, SERVICE: user, PGUSER: habitloop_identity }
+    environment: { <<: *base, SERVICE: user, PGUSER: habitloop_identity, TOKEN_KEY: "${TOKEN_KEY:-habitloop-local-user-signing-key-32-bytes}" }
   activity:
     <<: *service
     environment: { <<: *base, SERVICE: activity, PGUSER: habitloop_activity }

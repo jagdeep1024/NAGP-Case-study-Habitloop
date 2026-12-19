@@ -4,6 +4,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { z } from 'zod';
 import {
   aws,
+  actor,
   checkPassword,
   db,
   Fault,
@@ -13,6 +14,7 @@ import {
   passwordHash,
   setting,
   token,
+  tokenPublicJwk,
   transaction,
   type Scope,
 } from './core.js';
@@ -48,6 +50,10 @@ async function readSession(session: string): Promise<Session> {
 }
 
 export function register(app: FastifyInstance) {
+  app.get('/internal/token-key', async (req) => {
+    internal(req);
+    return { publicKey: { ...tokenPublicJwk(), alg: 'EdDSA', use: 'sig' } };
+  });
   app.post('/register', async (req, reply) => {
     internal(req);
     if (aws) throw new Fault(404, 'Use the managed sign-in page.');
@@ -151,13 +157,32 @@ export function register(app: FastifyInstance) {
     const input = sessionBody
       .extend({
         tenant: z.string().max(140).optional(),
+        invite: z.string().min(32).max(64).optional(),
         community: z.string().trim().min(2).max(70).optional(),
         zone,
       })
       .parse(req.body);
+    if (input.invite && (input.tenant || input.community))
+      throw new Fault(422, 'Choose either a community invitation or community setup.');
     const person = await readSession(input.session);
     const tenant = await transaction(async (client) => {
       let choice = input.tenant;
+      if (input.invite) {
+        const invite = await client.query<{ tenant: string }>(
+          `SELECT tenant FROM identity.community_invites WHERE token_hash=$1 AND accepted_at IS NULL AND expires_at>now() FOR UPDATE`,
+          [hash(input.invite)],
+        );
+        if (!invite.rowCount) throw new Fault(404, 'Community invitation is unavailable or expired.');
+        choice = invite.rows[0].tenant;
+        await client.query(
+          `INSERT INTO identity.memberships (tenant,member,role) VALUES ($1,$2,'member') ON CONFLICT (tenant,member) DO NOTHING`,
+          [choice, person.member],
+        );
+        await client.query(
+          `UPDATE identity.community_invites SET accepted_by=$2,accepted_at=now() WHERE token_hash=$1`,
+          [hash(input.invite), person.member],
+        );
+      }
       if (input.community) {
         choice = randomUUID();
         await client.query('INSERT INTO identity.tenants (id,name) VALUES ($1,$2)', [
@@ -184,6 +209,17 @@ export function register(app: FastifyInstance) {
       return choice;
     });
     return { tenant };
+  });
+  app.post('/community-invites', async (req, reply) => {
+    internal(req);
+    const a = await actor(req);
+    if (a.role !== 'organizer') throw new Fault(403, 'Organizer access is required.');
+    const code = opaque();
+    await db().query(
+      `INSERT INTO identity.community_invites (id,tenant,token_hash,created_by,expires_at) VALUES ($1,$2,$3,$4,now()+interval '7 days')`,
+      [randomUUID(), a.tenant, hash(code), a.member],
+    );
+    return reply.code(201).send({ code, expiresInDays: 7 });
   });
   app.post('/logout', async (req) => {
     internal(req);
