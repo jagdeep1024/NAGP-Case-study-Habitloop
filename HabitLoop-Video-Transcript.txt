@@ -1,0 +1,45 @@
+Hello, I’m Jagdeep. This is HabitLoop, my implementation of the Community Challenge and Partner Integration Platform case study.
+
+HabitLoop brings habit tracking, community challenges, partner activity, analytics, and schedule recommendations into one application. I built it as a SvelteKit web client supported by six backend services. The User Service manages identity and community membership. Activity manages habits, schedules, and completion records. Challenge manages challenge participation. Integration receives and validates partner activity. Analytics prepares dashboard and cohort views. Recommendation explains suggested schedule changes using a member’s activity history.
+
+I’ll begin with the deployed experience, then show how the application is arranged in AWS and how its main event and data paths work.
+
+The application is served through a regional Amazon API Gateway endpoint. Sign-in uses Amazon Cognito. The cloud walkthrough uses an administrator-created synthetic identity with email delivery suppressed. That identity is already configured in a demonstration community, so this walkthrough begins at sign-in. I also tested the normal registration flow in the local version of HabitLoop.
+
+After signing in, the dashboard shows the member’s habits and current scheduled occurrences. HabitLoop distinguishes pending, completed, and missed states. A scheduled occurrence is evaluated using its local date and the schedule version that was active for that date. This keeps later schedule changes from rewriting earlier history.
+
+The demonstration account has a walking habit with a thirty-minute target. I can record a completion manually, including its duration and occurrence time. If I mark an occurrence missed, that state is visible in the activity history. When the completion is saved, the Activity Service validates it and records it as a canonical activity. Requests can be retried safely using idempotency checks, so a repeated request does not create another completion.
+
+HabitLoop also supports community challenges. Members can discover and join challenges that are available to their community. Challenge rules define the participation period and how qualifying activity earns credit. In this demonstration, a qualifying activity contributes at most one credit for an eligible local day. The challenge view shows the participant and credited-day totals for the joined synthetic challenge.
+
+The Integration page demonstrates a simulated wearable provider. This lets me show partner data processing without depending on a commercial wearable account. After consent is configured, a signed sample activity is delivered to the application. The Integration Service verifies the request and records a receipt before publishing the event for processing.
+
+EventBridge routes the partner receipt to the normalizer. The Lambda normalizer checks and converts the incoming provider data into HabitLoop’s canonical event format. SQS buffers work for downstream services. Activity applies the provider activity identifier and revision checks before recording the canonical activity. Analytics then updates the relevant progress projection.
+
+The signed sample delivery was accepted with HTTP 202. Replaying the same sample returned HTTP 200 and an explicit duplicate result. The retry did not create a second daily credit. During the walkthrough, CloudWatch showed the event chain from partner receipt, through normalization, to activity recording. The correlation is useful for tracing one demonstration delivery across asynchronous services.
+
+Next, I’ll show the recommendation. It uses sixteen scheduled opportunities from the synthetic history imported for this demonstration. The member completed six of eight morning opportunities and three of eight evening opportunities.
+
+Using those results, HabitLoop proposes moving the preferred time to 7:15 in the morning. The recommendation shows the supporting counts so the member can judge it. Applying the suggestion creates a new schedule version while preserving past records. In this walkthrough, version three becomes effective the next local day, December twentieth, in the member’s New York time zone. The previous schedule remains part of the history used to explain earlier activity.
+
+Now I’ll move to the AWS deployment. The regional API Gateway endpoint is the public HTTPS entry point. Its VPC link connects to an internal Application Load Balancer located in the VPC’s public subnets. The internal load balancer accepts HTTP on port 80 only from the VPC-link security group. It forwards web traffic to port 3000 and partner webhook traffic to port 8080. Both target groups use private IP targets, and each had one healthy target during verification.
+
+The network is divided across two Availability Zones. It has two public subnets, two private application subnets, and two isolated data subnets. Public subnet routes use an Internet Gateway. Application subnet routes use a NAT Gateway for controlled outbound access. The data subnets have local-only routes. The data network ACL allows PostgreSQL traffic on port 5432 and the required return path, with deny rules after the defined allowances. Security groups restrict the load balancer, application targets, and database to their required connections.
+
+An earlier internet-facing load balancer remains provisioned from the original deployment path, with restricted security-group ingress. It is retained temporarily for review before cleanup.
+
+The frontend’s compiled assets are held in a private S3 bucket. A scoped Lambda asset reader serves those assets through the regional API Gateway endpoint, and the immutable assets carry browser cache headers. CloudFront remains an optional design for globally cached delivery when distribution access is available.
+
+The container images are stored in private ECR. ECS Fargate runs the SvelteKit web application and six backend services. All seven services were active during verification, each with one desired and one running task.
+
+I used the AWS Cloud Development Kit to define four application stacks. Delivery provides the public entry point and asset storage. Foundation creates the network, databases, and supporting resources. Migration prepares the database, and Workloads deploys the running services. The revised migration task used a later immutable image containing a fix for the synthetic history import. The running services and frontend assets came from the earlier release.
+
+The application uses PostgreSQL on Amazon RDS for transactional records, including memberships, habits, schedules, challenge participation, integration receipts, and activity. The demonstrated database was available, encrypted at rest, private, and configured as a single-AZ instance. Services connect through their database roles. DynamoDB holds the analytics projection table, keyed by partition and sort keys, for member and cohort summaries. The projection table uses on-demand capacity.
+
+EventBridge and SQS provide asynchronous routing and buffering. The Activity and Analytics work queues each have a corresponding failure queue and a maximum receive count of five. Lambda runs the wearable normalizer and is connected to the application network. CloudWatch provides the deployed dashboard, logs, alarms, and API access logging. The dashboard contained ten widgets in the verified configuration.
+
+Cognito handles sign-in and the configured application callback. IAM roles grant the services access to the AWS resources they need. The policies cover services such as ECR, Logs, Secrets Manager, SQS, EventBridge, and DynamoDB. Some policy statements use wildcard resources, leaving an area for further policy refinement. The demonstration uses regional HTTPS delivery, and the health checks document the observed state of the deployment. The CloudWatch correlation sequence was recorded during the walkthrough. A subsequent query returned zero matching entries.
+
+HabitLoop demonstrates tenant-aware habit tracking, community challenges, simulated wearable ingestion, idempotent event handling, asynchronous analytics, and an explainable schedule recommendation. The repository includes the local setup, service contracts, architecture diagrams, AWS infrastructure, and deployment documentation.
+
+Thank you for reviewing my HabitLoop case study.
