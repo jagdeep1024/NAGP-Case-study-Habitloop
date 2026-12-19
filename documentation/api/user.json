@@ -925,12 +925,19 @@
                   },
                   "zone": {
                     "type": "string"
+                  },
+                  "invite": {
+                    "type": "string",
+                    "minLength": 32,
+                    "maxLength": 64,
+                    "description": "Single-use community invitation code; mutually exclusive with tenant/community selection."
                   }
                 },
                 "required": [
                   "session",
                   "zone"
-                ]
+                ],
+                "description": "Requires session and zone. Provide either invite or tenant/community selection, not both."
               }
             }
           }
@@ -1302,6 +1309,113 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/community-invites": {
+      "post": {
+        "summary": "Create a one-time community onboarding invite",
+        "description": "Organizer-only. The opaque code expires after seven days; the service stores only its SHA-256 hash.",
+        "security": [
+          {
+            "privateKey": [],
+            "memberToken": []
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Invalid authentication"
+          },
+          "403": {
+            "description": "Organizer role required"
+          },
+          "201": {
+            "description": "Invite created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "expiresInDays": {
+                      "type": "integer",
+                      "const": 7
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "expiresInDays"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/token-key": {
+      "get": {
+        "summary": "Get public Ed25519 token verification key",
+        "description": "Internal service endpoint. Requires the private channel header; the public JWK is cached by callers. This source contract is pending deployment.",
+        "security": [
+          {
+            "privateKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public verification key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "publicKey": {
+                      "type": "object",
+                      "properties": {
+                        "kty": {
+                          "const": "OKP"
+                        },
+                        "crv": {
+                          "const": "Ed25519"
+                        },
+                        "x": {
+                          "type": "string"
+                        },
+                        "alg": {
+                          "const": "EdDSA"
+                        },
+                        "use": {
+                          "const": "sig"
+                        }
+                      },
+                      "required": [
+                        "kty",
+                        "crv",
+                        "x",
+                        "alg",
+                        "use"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "publicKey"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid private channel authentication"
+          },
+          "503": {
+            "description": "Signing key unavailable"
           }
         }
       }

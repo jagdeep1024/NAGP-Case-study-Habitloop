@@ -2,6 +2,8 @@
 
 Each service has an OpenAPI 3.1 document. Open these files in a Swagger-compatible editor, or import the individual documents into Postman.
 
+The User contract documents the routes for organizer community invites and internal Ed25519 public-key retrieval, plus onboarding invite-code input. The public verification key is available through the private service API.
+
 | Service | Specification |
 | --- | --- |
 | User | [user.json](user.json) |

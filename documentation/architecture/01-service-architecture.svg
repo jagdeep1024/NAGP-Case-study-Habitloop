@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="663" viewBox="0 0 1120 663" role="img" aria-labelledby="title description">
 <title id="title">Service boundaries and data ownership</title>
-<desc id="description">The member reaches SvelteKit and six services inside the active tenant context. A partner webhook reaches Integration. RDS owns working records, EventBridge and SQS carry changes, and DynamoDB serves derived analytics.</desc>
+<desc id="description">The member reaches SvelteKit and six services inside the active tenant context. The User service supports one-time community invitations and Ed25519 signing with public JWK retrieval by other services. A partner webhook reaches Integration. RDS owns working records, EventBridge and SQS carry changes, and DynamoDB serves derived analytics.</desc>
 <defs><marker id="navy" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#27486E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#07685C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#55478F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#945113" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker><marker id="muted" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1.5 9 5.5 1 9.5" fill="none" stroke="#455A70" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></marker></defs>
 <g font-family="Arial, Helvetica, sans-serif">
 <rect x="0" y="0" width="1120" height="663" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
@@ -35,6 +35,7 @@
 </g>
 <text x="114" y="315" font-size="22" font-weight="700" fill="#172B41" text-anchor="start">User</text>
 <text x="80" y="342" font-size="18" font-weight="400" fill="#455A70" text-anchor="start">Identity and membership</text>
+<text x="80" y="367" font-size="14" font-weight="400" fill="#455A70" text-anchor="start">Invitation codes · EdDSA token signing</text>
 <rect x="398" y="281" width="324" height="104" rx="13" fill="#FFFFFF" stroke="#D4DFE7" stroke-width="1.5"/>
 <g transform="translate(416 296) scale(0.95)">
 <path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="#07685C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>

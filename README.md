@@ -4,10 +4,15 @@
 
 The project was developed for the NAGP 2026 Technology Band II case study. Its eight requested deliverables are mapped in [the requirements guide](documentation/requirements.md). The complete documentation index is [documentation/README.md](documentation/README.md).
 
+**Public GitHub repository**
+
+[https://github.com/jagdeep1024/NAGP-Case-study-Habitloop](https://github.com/jagdeep1024/NAGP-Case-study-Habitloop)
+
 ## What it does
 
 - Members create habits with an IANA time zone, daily goal, preferred time and scheduled days. Each habit has versioned schedules and per-day Pending, Missed, Completed or Unscheduled states.
 - Members join public challenges or accept organizer invitations. Challenge progress counts at most one qualifying day per member and challenge.
+- Organizers can generate one-time, seven-day community invite codes for member onboarding; only a hash is stored.
 - A simulated wearable integration uses consent, signed HTTP webhook requests, receipt idempotency, revisions and deletion handling.
 - Analytics projects streaks, recent activity, completion windows and challenge contributions.
 - Recommendations compare evidence and create version-checked schedule changes effective on the next local day.
@@ -23,9 +28,9 @@ The web server validates the session with User and forwards a short-lived tenant
 
 ![Verified AWS deployment topology](documentation/architecture/03-aws-deployment.svg)
 
-The deployed AWS entry point is a regional API Gateway HTTPS API. Its VPC link targets an internal ALB in the VPC public subnets; the ALB routes to ECS tasks in private application subnets. A scoped Lambda serves immutable assets from private S3. PostgreSQL is in isolated data subnets. The earlier internet-facing ALB remains active with restricted ingress pending a separate cleanup review.
+The deployed AWS entry point is a regional API Gateway HTTPS API. Its VPC link targets an internal ALB in public subnets; the ALB routes to ECS tasks in private application subnets. A scoped Lambda serves immutable assets from private S3. PostgreSQL is in isolated data subnets. The earlier internet-facing ALB remains active with restricted ingress pending a separate cleanup review.
 
-The optional CloudFront profile is shown separately in [the CloudFront design](documentation/architecture/03-aws-cloudfront-design.svg). CloudFront distribution access was declined for this account pending additional billing history, so the deployed API Gateway profile does not provide global edge caching.
+The optional CloudFront profile is shown separately in [the CloudFront design](documentation/architecture/03-aws-cloudfront-design.svg). CloudFront distribution access was declined for this account pending additional billing history, so the deployed API Gateway profile does not provide global edge caching. S3 assets are served through the regional API Gateway/Lambda path; global edge delivery remains unavailable under the account restriction.
 
 See the [diagram index](documentation/architecture/README.md), [frontend design](documentation/application/frontend.md), and [backend design](documentation/application/backend.md) for implementation details.
 
@@ -100,7 +105,21 @@ The recorded verification was performed on 19 December 2026 in `ap-south-1`:
 
 **Known demo caveats:** repeated Playwright recovery created seven same-name challenge rows in the synthetic community (six joined, one unjoined); no rows were deleted. The public screenshot uses one joined-card crop. The Migration task uses image tag `habitloop-demo-20261219-02` for a Cognito subject parser adjustment; the running Workloads services and S3 assets remain on the earlier image release. The older internet-facing ALB is still provisioned and should be reviewed before AWS cleanup. The current CloudWatch search did not find the earlier correlation events, so the Phase 2 event trace is historical evidence rather than a current log query result.
 
-For AWS deployment configuration, deployment/rollback instructions and observed limitations, see [documentation/deployment/aws-deployment.md](documentation/deployment/aws-deployment.md). Do not publish `.aws.env`, credentials, private logs, account/resource identifiers or raw recordings.
+### Post-review corrections
+
+The implementation review identified improvements to community membership, monitoring and service authentication. The application and AWS infrastructure definitions incorporate these corrections, supported by the verification results below.
+
+| Review finding | Correction and status |
+| --- | --- |
+| Community membership | Organizers can issue one-time invitation codes. A newly registered member can redeem a code to join an existing community and participate in its challenges. |
+| CloudWatch coverage | The AWS infrastructure definition configures monitoring for the active ALB and regional API Gateway for latency and 5xx errors, and alarms on unexpected ECS service-task stops. |
+| Service authentication | Only User receives the private Ed25519 signing material. Other services validate tokens using its public verification key. The shared internal API credential and private HTTP transport remain limitations. |
+| Global frontend distribution | CDK includes a CloudFront and private S3 delivery profile for supported AWS accounts, alongside the regional HTTPS demonstration profile. |
+| Critical AWS configuration evidence | Additional read-only checks confirm ECS scaling policies, both ALBs' listener settings and target health. See the [verification record](documentation/deployment/verification-2026-12-19.md) for the deployed revision. |
+
+The corrected source passed `npm run check`, all six unit tests, all five browser tests against a fresh isolated Docker Compose stack, and `npm run aws:check` for both AWS delivery profiles.
+
+For configuration and operating instructions, see [the deployment notes](documentation/deployment/aws-deployment.md#implementation-review-and-corrections). Keep `.aws.env`, credentials and private raw evidence outside the submitted source package.
 
 ## Documentation and artifacts
 
@@ -116,7 +135,7 @@ For AWS deployment configuration, deployment/rollback instructions and observed 
 
 The public repository is [jagdeep1024/NAGP-Case-study-Habitloop](https://github.com/jagdeep1024/NAGP-Case-study-Habitloop). The reviewed source, infrastructure and documentation are organized into related commits.
 
-The Markdown report and 16-page PDF export accompany the demonstration. The submission ZIP is prepared separately from the committed repository revision for OneDrive upload and form submission.
+The Markdown report and 16-page PDF export accompany the demonstration. The submission ZIP contains the reviewed source, documentation and demonstration artifacts for OneDrive upload and form submission.
 
 ### Submission checklist
 

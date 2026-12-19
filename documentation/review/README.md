@@ -2,6 +2,8 @@
 
 These screenshots use synthetic local fixtures or the synthetic AWS demonstration account. They are visual aids for the user walkthrough, not production telemetry.
 
+AWS stills document the walkthrough captured on 19 December 2026. See the [deployment correction notes](../deployment/aws-deployment.md#implementation-review-and-corrections) and [Console evidence index](../deployment/evidence/README.md).
+
 ## Local Compose
 
 - [Registration](local/01-registration.png)

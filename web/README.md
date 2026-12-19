@@ -2,6 +2,8 @@
 
 The browser UI is a SvelteKit Node application. Server-side page loads/actions call the private backend services; the browser does not receive the service-channel key or AWS credentials. Svelte 5 runes manage page-local refresh state, while Lit custom elements provide reusable summary, challenge, partner and trend presentation elements.
 
+The frontend includes an organizer community-invite action and a separate onboarding form for one-time invite codes; successful joins enter the invited community as a member. The complete invitation journey is covered by Playwright.
+
 ## Source map
 
 - `src/routes/+page.server.ts` — signed-in routing.

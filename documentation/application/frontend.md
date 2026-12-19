@@ -8,9 +8,9 @@ The web client is a server-rendered SvelteKit application built with Svelte 5, t
 | --- | --- |
 | `/` | Redirects to sign-in, onboarding or the dashboard according to the server-verified session. |
 | `/login` | Local login/registration actions. In AWS mode, `Continue to sign in` starts the Cognito authorization flow. |
-| `/onboarding` | Creates a community for a first organizer or selects an existing membership and time zone. |
+| `/onboarding` | Separate forms create/select a community or join using a one-time organizer invite code while choosing a time zone. A successful invite joins as a member and redirects to Dashboard. |
 | `/dashboard` | Shows habits, local scheduled-day state, recent activity, progress freshness and challenge totals. |
-| `/challenges` | Lists visible challenges, invitations, membership state and authorized aggregate cohort totals. Organizers can publish challenges and invite members. |
+| `/challenges` | Lists visible challenges, invitations, membership state and authorized aggregate cohort totals. Organizers can publish challenges, invite members, and generate a one-time community invite code. |
 | `/integrations` | Shows provider connection state and the habit selected for imports. The simulated provider uses a separate consent page. |
 | `/recommendations` | Shows timing or frequency proposals with the underlying completion evidence and version-checked apply/dismiss actions. |
 | `/auth/start`, `/auth/callback` | AWS Cognito authorization start and callback handlers. |

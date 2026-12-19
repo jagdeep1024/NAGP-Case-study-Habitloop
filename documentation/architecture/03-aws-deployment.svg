@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="970" viewBox="0 0 1440 970" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="992" viewBox="0 0 1440 992" role="img" aria-labelledby="title description">
   <title id="title">HabitLoop AWS network architecture</title>
   <desc id="description">The demo design uses a generated regional API Gateway HTTPS endpoint, scoped Lambda retrieval of private S3 assets, and a private VPC-link integration to an ALB in two public subnets. Seven Fargate services and VPC-connected Lambda use private application subnets, one NAT gateway, and isolated PostgreSQL data subnets. Cognito provides managed authentication. EventBridge and SQS route events, DynamoDB holds projections, ECR holds images, Secrets Manager holds secrets, and CloudWatch monitors workloads.</desc>
   <defs>
@@ -17,7 +17,7 @@
       .event { fill:none;stroke:#7655a5;stroke-width:2;marker-end:url(#event); }
     </style>
   </defs>
-  <rect width="1440" height="970" fill="#fff"/>
+  <rect width="1440" height="992" fill="#fff"/>
   <text x="40" y="48" class="title">HabitLoop AWS network architecture</text>
   <text x="40" y="77" class="subtitle">Verified regional HTTPS demo · ap-south-1 (Mumbai) · two Availability Zones · 19 December 2026</text>
   <path d="M40 96 H1400" stroke="#dbe5ea"/>
@@ -113,5 +113,6 @@
   <text x="1050" y="829" class="body">Logs, dashboards, metrics + alarms</text>
   <path d="M926 603 H1018 V544 H1032" class="line" stroke-dasharray="4 3"/>
   <text x="40" y="925" class="body">Verified: internal ALB in public subnets accepts VPC-link SG only; private ECS targets. Legacy internet-facing ALB retained, SG restricted.</text>
-  <text x="40" y="947" class="small">Private S3 hosts the immutable frontend; the regional endpoint serves assets with cache headers. Global edge caching is a documented limitation.</text>
+  <text x="40" y="947" class="small">Private S3 hosts immutable assets via regional API Gateway/Lambda; latest HTTP cache headers were not rechecked. Global edge delivery is unavailable under this account restriction.</text>
+  <text x="40" y="969" class="small">AWS configuration includes API/origin latency and failure monitoring plus unexpected ECS stop alarms. Internal ALB/API Gateway traffic uses private routing.</text>
 </svg>

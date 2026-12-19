@@ -20,6 +20,7 @@ HabitLoop documentation is organized around setup, operation, the case-study req
 - [AWS deployment guide](deployment/aws-deployment.md) — prerequisites, deployment, verification, rollback and cleanup.
 - [Requirements alignment](deployment/requirements-alignment.md) — regional delivery adjustment and global caching limitation.
 - [AWS verification record](deployment/verification-2026-12-19.md) — sanitized CLI observations and their limits.
+- [Implementation review and corrections](deployment/aws-deployment.md#implementation-review-and-corrections) — community invitations, token signing, monitoring and delivery configuration.
 - [Shareable Console evidence](deployment/evidence/README.md) — reviewed screenshots and screenshot-specific gaps.
 - [Review page](review/index.html) — static reviewer landing page.
 

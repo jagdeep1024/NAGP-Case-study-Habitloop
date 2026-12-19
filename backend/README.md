@@ -24,3 +24,5 @@ docker compose logs -f user activity challenge integration analytics recommendat
 ```
 
 See [backend design](../documentation/application/backend.md), [API contracts](../documentation/api/README.md) and [local setup](../documentation/SETUP.md). Do not place AWS credentials or secret values in source files.
+
+The User service supports organizer-created one-time community invites and User-owned Ed25519 token signing with a private public-key endpoint. These paths are documented in the User API contract and covered by local verification.

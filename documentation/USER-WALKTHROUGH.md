@@ -9,6 +9,8 @@ Start the stack using [SETUP.md](SETUP.md). The following scenario uses local sy
 3. The dashboard opens for the new community. Create a habit called Evening walk with a 30-minute goal, a preferred time and all seven days scheduled.
 4. Confirm the scheduled day is Pending. Select **Mark as missed** and check that it changes to Missed. Enter 30 minutes and select **Mark done**. A qualifying activity takes precedence and the day becomes Completed. Recent activity shows the saved log.
 
+To exercise the community join flow, sign in as the organizer of an existing community and open **Challenges**. Generate a community invite code, then share it with a newly registered account. On onboarding, choose the separate join-with-invitation form and enter the code; the new member joins the organizer's community and lands on Dashboard. Codes are single use and expire after seven days. The flow passed the local browser test.
+
 ## 2. Challenges and cohort insights
 
 1. Sign out and use the local Mira account from SETUP.md. Open **Challenges**.

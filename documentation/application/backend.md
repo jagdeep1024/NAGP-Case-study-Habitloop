@@ -6,7 +6,7 @@ HabitLoop uses six Fastify services. Each service owns its routes and authoritat
 
 | Service | Source | Owns and serves |
 | --- | --- | --- |
-| User | `backend/src/user.ts` | Identity/profile, password/session handling for local mode, Cognito subject mapping, community membership, organizer/member roles and tenant-scoped access-token issuance. |
+| User | `backend/src/user.ts` | Identity/profile, password/session handling for local mode, Cognito subject mapping, community membership, organizer/member roles and tenant-scoped access-token issuance. Authenticated organizers can issue one-time community invite codes; only SHA-256 hashes are stored and codes expire after seven days. Onboarding consumes a valid code transactionally while adding member membership and switching the session tenant. |
 | Activity | `backend/src/activity.ts` | Habits, versioned schedules, occurrence state, missed markers, canonical manual and partner activity logs, and internal snapshots. |
 | Challenge | `backend/src/challenge.ts` | Public/private challenge definitions, organizer invites, accepted participation and access checks for cohort summaries. |
 | Integration | `backend/src/integration.ts` | Simulated wearable consent/connection, exact-body HMAC webhook validation, receipt idempotency and normalization into activity commands/events. |
@@ -15,9 +15,9 @@ HabitLoop uses six Fastify services. Each service owns its routes and authoritat
 
 ## Isolation and request authorization
 
-`backend/src/core.ts` establishes a PostgreSQL connection, transactions, per-service roles and shared validation helpers. Public service routes require a signed, short-lived access token issued by User. The token carries tenant, member, role and session key claims and is checked for issuer, audience, algorithm and expiry. Internal endpoints require the private channel header. Database queries scope member-owned records by tenant and member; schemas and DB roles separate service ownership.
+`backend/src/core.ts` establishes a PostgreSQL connection, transactions, per-service roles and shared validation helpers. Public service routes require a signed, short-lived access token issued by User. The token carries tenant, member, role and session key claims and is checked for issuer, audience, algorithm and expiry. Service authentication uses Ed25519/EdDSA: User alone receives `TOKEN_KEY` and derives its private seed; other services retrieve and cache User's public JWK through `GET /internal/token-key`, which requires `x-habitloop-internal`. A missing key fails closed. Internal endpoints otherwise continue to require the shared private channel header (`INTERNAL_KEY`), which remains a security limitation. Database queries scope member-owned records by tenant and member; schemas and DB roles separate service ownership.
 
-The browser session is held by the web server in an HttpOnly cookie. The web server resolves it with User, then forwards the service access token. AWS-mode PostgreSQL connections require TLS certificate validation. Secrets Manager supplies database/service keys to AWS workloads; local defaults are only used in local mode.
+The browser session is held by the web server in an HttpOnly cookie. The web server resolves it with User, then forwards the service access token. AWS-mode PostgreSQL connections require TLS certificate validation. Secrets Manager supplies database/service keys to AWS workloads; local defaults are only used in local mode. The EdDSA change narrows access to token signing material, but does not replace the shared `INTERNAL_KEY` contract or address the HTTP internal ALB integration.
 
 ## Transactional events and projections
 

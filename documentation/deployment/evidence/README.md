@@ -2,6 +2,8 @@
 
 Shareable crops derived from genuine AWS Console captures. Browser chrome, debug UI and sensitive account/resource identifiers are removed or masked; the selected AWS username is retained as requested. Raw source captures remain private under `jagdeep/captures/cloud/console/` and are not modified.
 
+These screenshots document the deployed AWS demonstration observed on 19 December 2026. See [implementation review and corrections](../aws-deployment.md#implementation-review-and-corrections) and the [CLI verification record](../verification-2026-12-19.md).
+
 | File | Evidence shown | Provenance / notes |
 | --- | --- | --- |
 | `01-cloudformation-stacks.png` | CloudFormation stack list: Workloads, Migration, Foundation and Delivery show `UPDATE_COMPLETE`; CDKToolkit shows `CREATE_COMPLETE`. | Cropped from the newest `01_cloudformation-stacks_raw.png` capture on 19 December 2026. Browser tabs/address/bookmarks and debug banner cropped out; visible 12-digit account number masked; `jagdeepsjourney` retained. |
