@@ -1,0 +1,16 @@
+{
+  "name": "@habitloop/infra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.230.0",
+    "constructs": "^10.4.0"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.1100.0",
+    "esbuild": "^0.28.2"
+  }
+}
