@@ -18,4 +18,4 @@ AWS stills document the walkthrough captured on 19 December 2026. See the [deplo
 - [Wearable consent](cloud/08-cloud-wearable-consent.png), [connection](cloud/09-cloud-wearable-connected.png) and [wearable activity](cloud/10-cloud-wearable-activity.png)
 - [Challenge cohort](cloud/11-cloud-cohort.png), [recommendation evidence](cloud/12-cloud-recommendation.png) and [applied schedule](cloud/13-cloud-recommendation-applied.png)
 
-Cloud images contain synthetic account-level demonstration state. Console evidence is separately redacted in [deployment/evidence](../deployment/evidence/README.md). The final video editor should use reviewed clips/stills, avoid credential-entry frames, blur the synthetic provider-account identifier, and avoid presenting duplicate challenge rows as a single record.
+Cloud images contain synthetic account-level demonstration state. Original Console evidence is available in [deployment/evidence](../deployment/evidence/README.md). The final video editor should use reviewed clips/stills, avoid credential-entry frames, blur the synthetic provider-account identifier, and avoid presenting duplicate challenge rows as a single record.

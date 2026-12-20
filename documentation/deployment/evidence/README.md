@@ -1,36 +1,34 @@
 # AWS Console evidence
 
-Shareable crops derived from genuine AWS Console captures. Browser chrome, debug UI and sensitive account/resource identifiers are removed or masked; the selected AWS username is retained as requested. Raw source captures remain private under `jagdeep/captures/cloud/console/` and are not modified.
+Original AWS Console screenshots captured during the HabitLoop AWS demonstration on 19 December 2026. The images retain the account, resource and configuration details displayed in the console.
 
-These screenshots document the deployed AWS demonstration observed on 19 December 2026. See [implementation review and corrections](../aws-deployment.md#implementation-review-and-corrections) and the [CLI verification record](../verification-2026-12-19.md).
+The [AWS deployment guide](../aws-deployment.md) and [CLI verification record](../verification-2026-12-19.md) provide additional configuration and runtime observations.
 
-| File | Evidence shown | Provenance / notes |
+| Screenshot | Evidence shown | Original capture |
 | --- | --- | --- |
-| `01-cloudformation-stacks.png` | CloudFormation stack list: Workloads, Migration, Foundation and Delivery show `UPDATE_COMPLETE`; CDKToolkit shows `CREATE_COMPLETE`. | Cropped from the newest `01_cloudformation-stacks_raw.png` capture on 19 December 2026. Browser tabs/address/bookmarks and debug banner cropped out; visible 12-digit account number masked; `jagdeepsjourney` retained. |
-| `03-api-vpc-links.png` | API Gateway VPC Link status `Available`, its application subnet names/AZs, and VPC-internal security-group section. | Cropped/redacted from `03_api-vpc-links_raw.png`; link/VPC/subnet/SG identifiers and account number masked. Username retained. This is VPC Link evidence only; route/integration target still needs a clean capture. |
-| `04-ecs-services.png` | ECS cluster active with 7 services, 7 running tasks, all 7 services active and 1/1 tasks running. | Derived from `04_ecs-services_raw.png`; cluster ARN, service ARNs, task-definition ARNs, generated cluster suffix and account number masked. Username retained. Autoscaling details are not visible. |
-| `05-ecr-images.png` | Private ECR repository image list, including current tag `habitloop-demo-20261219-02` and prior tag `habitloop-demo-20261218-01`. | Derived from `05_ecr-images_raw.png`; repository identifiers and image digests masked. A replication tooltip obscures the upper-right controls; tags and image rows remain legible. |
-| `06-rds-instance.png` | RDS instance available, PostgreSQL, db.t4g.micro, and internet gateway disabled. | Derived from `06_rds-instance_raw.png`; database identifiers, endpoint snippet and account number masked. Encryption is shown separately in `07-rds-encryption.png`. |
-| `07-rds-encryption.png` | RDS primary storage encryption enabled with the AWS-managed `aws/rds` key. | Cropped from the genuine older `05-rds-config.jpg` capture to the visible encryption panel; does not include an identifier or credential. |
-| `08-s3-private-access.png` | Bucket Block Public Access is On; AWS reports public access blocked. | Derived from `07_s3-properties_raw.png`; bucket name and policy resource ARNs masked. The policy JSON is excluded. |
-| `09-dynamodb-projection.png` | DynamoDB table active, partition key `pk`, sort key `sk`, on-demand mode, 8 items. | Derived from `14_dynamodb-table_raw.png`; table name and ARN masked. |
-| `10-eventbridge-bus-rules.png` | Custom event bus with three enabled rules. | Derived from `15_eventbridge-bus_raw.png`; bus/rule names and ARNs masked. Console tooltip covered. |
-| `11-sqs-queue-dlq.png` | Standard SQS queue with SSE-SQS encryption and a dead-letter queue enabled. | Derived from `16_sqs-queue_raw.png`; queue name/URL/ARN and policy resource masked; no message bodies shown. |
-| `12-cloudwatch-dashboard-list.png` | CloudWatch custom dashboard `HabitLoop-demo` exists. | Derived from `18_cloudwatch-dashboards_raw.png`; account number masked. This is the dashboard list. |
-| `13-vpc-inventory.png` | VPC inventory shows the HabitLoop VPC available. | Derived from `19_vpc-resource-map_raw.png`; VPC IDs/CIDRs masked. This is inventory, not a resource map. |
-| `14-alb-target-groups.png` | Four target groups use HTTP/IP targets on ports 3000 and 8080. | Derived from `20_alb-target-groups_raw.png`; group, load-balancer and VPC identifiers masked. Health status is not shown. |
-| `15-lambda-normalizer.png` | Normalizer Lambda diagram shows EventBridge and SQS connections. | Derived from `24_lambda-normalizer_raw.png`; function name suffix and ARN masked. |
-| `16-api-access-log-group.png` | API Gateway ingress access log group has 39 streams and one-week retention. | Derived from `25_access-logs_raw.png`; log-group name/ARN and stream names masked. Event payloads and correlation IDs are not shown. |
-| `17-secrets-manager-names.png` | Secrets Manager list shows credential/key secret categories only. | Derived from `26_secrets-names_raw.png`; generated name suffixes masked. No secret values are present. |
-| `18-api-routes.png` | HTTP API route tree includes the default dynamic route, static asset routes and `/review`. | Derived from `27_api-detail_raw.png`; API ID/account number masked. |
-| `19-api-integrations.png` | `$default` uses a VPC Load Balancer integration; static asset routes and `/review` use Lambda. | Derived from `29_api-integrations_raw.png`; API ID/account number masked. Integration target ARN is not displayed. |
-| `20-alb-schemes.png` | Both ALBs are active; one is internet-facing and one is internal, each across two AZs. | Derived from `31_internal-alb-listeners_raw.png`; generated names, VPC/SG IDs and DNS names masked. Listener and target health details are not shown. |
-| `21-cognito-pool-overview.png` | Cognito user pool overview with Essentials plan and two users. | Derived from `39_cognito-app-clients_raw.png`; pool/client identifiers, URLs/ARNs and account number masked. No callback URL is shown. |
-| `22-cloudwatch-dashboard-metrics.png` | CloudWatch dashboard metrics include origin request count/latency, queue depth and service CPU/memory. | Derived from `44_dashboard-detail_raw.png`; account number masked; dashboard name retained. |
-| `23-vpc-resource-map.png` | Partial VPC map shows public, application and data subnet nodes and route-table associations. | Cropped from older genuine `03-vpc-resource-map.jpg`; VPC and route-table IDs masked. The AWS assistant banner obscures the upper portion. |
+| [01-cloudformation-stacks.png](01-cloudformation-stacks.png) | CloudFormation stack list: Workloads, Migration, Foundation and Delivery show `UPDATE_COMPLETE`; CDKToolkit shows `CREATE_COMPLETE`. | `01_cloudformation-stacks_raw.png` |
+| [03-api-vpc-links.png](03-api-vpc-links.png) | API Gateway VPC Link status `Available`, its application subnet names/AZs, and VPC-internal security-group section. | `03_api-vpc-links_raw.png` |
+| [04-ecs-services.png](04-ecs-services.png) | ECS cluster active with 7 services, 7 running tasks, all 7 services active and 1/1 tasks running. | `04_ecs-services_raw.png` |
+| [05-ecr-images.png](05-ecr-images.png) | Private ECR repository image list, including current tag `habitloop-demo-20261219-02` and prior tag `habitloop-demo-20261218-01`. | `05_ecr-images_raw.png` |
+| [06-rds-instance.png](06-rds-instance.png) | RDS instance available, PostgreSQL, db.t4g.micro, and internet gateway disabled. | `06_rds-instance_raw.png` |
+| [07-rds-encryption.jpg](07-rds-encryption.jpg) | RDS primary storage encryption enabled with the AWS-managed `aws/rds` key. | `05-rds-config.jpg` |
+| [08-s3-private-access.png](08-s3-private-access.png) | Bucket Block Public Access is On; AWS reports public access blocked. | `07_s3-properties_raw.png` |
+| [09-dynamodb-projection.png](09-dynamodb-projection.png) | DynamoDB table active, partition key `pk`, sort key `sk`, on-demand mode, 8 items. | `14_dynamodb-table_raw.png` |
+| [10-eventbridge-bus-rules.png](10-eventbridge-bus-rules.png) | Custom event bus with three enabled rules. | `15_eventbridge-bus_raw.png` |
+| [11-sqs-queue-dlq.png](11-sqs-queue-dlq.png) | Standard SQS queue with SSE-SQS encryption and a dead-letter queue enabled. | `16_sqs-queue_raw.png` |
+| [12-cloudwatch-dashboard-list.png](12-cloudwatch-dashboard-list.png) | CloudWatch custom dashboard `HabitLoop-demo` exists. | `18_cloudwatch-dashboards_raw.png` |
+| [13-vpc-inventory.png](13-vpc-inventory.png) | VPC inventory shows the HabitLoop VPC available. | `19_vpc-resource-map_raw.png` |
+| [14-alb-target-groups.png](14-alb-target-groups.png) | Four target groups use HTTP/IP targets on ports 3000 and 8080. | `20_alb-target-groups_raw.png` |
+| [15-lambda-normalizer.png](15-lambda-normalizer.png) | Normalizer Lambda diagram shows EventBridge and SQS connections. | `24_lambda-normalizer_raw.png` |
+| [16-api-access-log-group.png](16-api-access-log-group.png) | API Gateway ingress access log group has 39 streams and one-week retention. | `25_access-logs_raw.png` |
+| [17-secrets-manager-names.png](17-secrets-manager-names.png) | Secrets Manager list shows credential/key secret categories only. | `26_secrets-names_raw.png` |
+| [18-api-routes.png](18-api-routes.png) | HTTP API route tree includes the default dynamic route, static asset routes and `/review`. | `27_api-detail_raw.png` |
+| [19-api-integrations.png](19-api-integrations.png) | `$default` uses a VPC Load Balancer integration; static asset routes and `/review` use Lambda. | `29_api-integrations_raw.png` |
+| [20-alb-schemes.png](20-alb-schemes.png) | Both ALBs are active; one is internet-facing and one is internal, each across two AZs. | `31_internal-alb-listeners_raw.png` |
+| [21-cognito-pool-overview.png](21-cognito-pool-overview.png) | Cognito user pool overview with Essentials plan and two users. | `39_cognito-app-clients_raw.png` |
+| [22-cloudwatch-dashboard-metrics.png](22-cloudwatch-dashboard-metrics.png) | CloudWatch dashboard metrics include origin request count/latency, queue depth and service CPU/memory. | `44_dashboard-detail_raw.png` |
+| [23-vpc-resource-map.jpg](23-vpc-resource-map.jpg) | Partial VPC map shows public, application and data subnet nodes and route-table associations. | `03-vpc-resource-map.jpg` |
 
-The raw VPC map `03-vpc-resource-map.jpg` is a partial earlier view with an AWS assistant banner; its sanitized crop `23-vpc-resource-map.png` is supplemental. The newer `19_vpc-resource-map_raw.png` is VPC inventory, not a resource map. The older API list `02-api-regional.jpg` is superseded by the new route/integration captures. Older S3 screenshots `06-s3-assets.jpg` and `07-s3-private.jpg` have console popups; the ECR capture `08-ecr-release.jpg` predates the current image tag. `10-lambda-normalizer.jpg` is incomplete and superseded by the newer function diagram. Cognito capture `23_cognito-client_raw.png` is an error page and excluded; `39_cognito-app-clients_raw.png` is pool overview, not client callback settings.
+The VPC resource map shows the public, application and data subnet layout. The RDS configuration capture shows primary storage encryption enabled and the master password concealed by the AWS Console. The Secrets Manager capture shows secret names and retrieval timestamps.
 
-**Screenshot-specific gaps (not a claim that the resources are unverified):** no clean Console capture shows the exact default-route integration target, ALB listener/healthy-target detail, full VPC routing/NACL/security-group rules, ECS autoscaling settings, Cognito callback URL, IAM permission statements, or DLQ configuration. These were checked separately with AWS CLI; see [verification-2026-12-19.md](../verification-2026-12-19.md). The recent CloudWatch view shows the access-log group and 39 streams but no correlation query result; a current correlation search returned zero. The Phase 2 event sequence was recorded earlier in `jagdeep/cloud-event-correlation.log`. The VPC resource-map crop is supplemental and partially obscured by the AWS assistant banner.
-
-Only PNGs in this index are shareable; raw captures stay private.
+See the [verification record](../verification-2026-12-19.md) for ALB listener and target health, routing and network ACL rules, ECS autoscaling, Cognito callback and other configuration details checked through the AWS CLI.

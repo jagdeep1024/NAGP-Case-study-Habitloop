@@ -2,7 +2,7 @@
 
 **A multi-tenant walking-habit, community-challenge and partner-integration platform.** HabitLoop demonstrates six service boundaries, a SvelteKit/Lit frontend, idempotent event processing, tenant-scoped analytics, actionable recommendations and an AWS deployment with private workloads.
 
-The project was developed for the NAGP 2026 Technology Band II case study. Its eight requested deliverables are mapped in [the requirements guide](documentation/requirements.md). The complete documentation index is [documentation/README.md](documentation/README.md).
+The project was developed for the NAGP 2026 Technology Band II case study. Its eight requested deliverables are mapped in [the requirements guide](documentation/requirements.md). The complete documentation is available in [the documentation folder](documentation/README.md).
 
 **Public GitHub repository**
 
@@ -20,17 +20,17 @@ The project was developed for the NAGP 2026 Technology Band II case study. Its e
 
 ## Architecture
 
-![HabitLoop service architecture](documentation/architecture/01-service-architecture.svg)
+![HabitLoop service architecture](documentation/architecture/01-service-architecture.png)
 
 The SvelteKit web service calls six Fastify services: User, Activity, Challenge, Integration, Analytics and Recommendation. PostgreSQL holds service-owned transactional data. Transactional outboxes publish versioned, correlation-aware events. Local asynchronous processing uses pg-boss; AWS uses EventBridge, SQS workers and a Normalizer Lambda. Analytics stores member summaries and challenge contributions in DynamoDB.
 
 The web server validates the session with User and forwards a short-lived tenant/member token to each service. Browser requests never receive the private service header or AWS credentials. Private challenge cohort access is checked by Challenge before Analytics returns aggregate totals.
 
-![Verified AWS deployment topology](documentation/architecture/03-aws-deployment.svg)
+![Verified AWS deployment topology](documentation/architecture/03-aws-deployment.png)
 
 The deployed AWS entry point is a regional API Gateway HTTPS API. Its VPC link targets an internal ALB in public subnets; the ALB routes to ECS tasks in private application subnets. A scoped Lambda serves immutable assets from private S3. PostgreSQL is in isolated data subnets. The earlier internet-facing ALB remains active with restricted ingress pending a separate cleanup review.
 
-The optional CloudFront profile is shown separately in [the CloudFront design](documentation/architecture/03-aws-cloudfront-design.svg). CloudFront distribution access was declined for this account pending additional billing history, so the deployed API Gateway profile does not provide global edge caching. S3 assets are served through the regional API Gateway/Lambda path; global edge delivery remains unavailable under the account restriction.
+The optional CloudFront profile is shown separately in [the CloudFront design](documentation/architecture/03-aws-cloudfront-design.png). CloudFront distribution access was declined for this account pending additional billing history, so the deployed API Gateway profile does not provide global edge caching. S3 assets are served through the regional API Gateway/Lambda path; global edge delivery remains unavailable under the account restriction.
 
 See the [diagram index](documentation/architecture/README.md), [frontend design](documentation/application/frontend.md), and [backend design](documentation/application/backend.md) for implementation details.
 
@@ -49,12 +49,12 @@ The full bullet-by-bullet and end-to-end mapping is in [documentation/requiremen
 | # | Requested deliverable | Status and location |
 | --- | --- | --- |
 | 1 | Public GitHub repository with source code and commits | [Public repository](https://github.com/jagdeep1024/NAGP-Case-study-Habitloop) with related source, infrastructure and documentation commits. |
-| 2 | README architecture overview and microservice interactions, including Recommendation | This README plus [service architecture](documentation/architecture/01-service-architecture.svg), [activity flow](documentation/architecture/04-activity-flow.svg) and [backend design](documentation/application/backend.md). |
+| 2 | README architecture overview and microservice interactions, including Recommendation | This README plus [service architecture](documentation/architecture/01-service-architecture.png), [activity flow](documentation/architecture/04-activity-flow.png) and [backend design](documentation/application/backend.md). |
 | 3 | Step-by-step Docker Compose setup | [Local setup guide](documentation/SETUP.md) and [workspace instructions](backend/README.md), [web/README.md](web/README.md). |
 | 4 | OpenAPI/Swagger or Postman contracts, including Recommendation | Six OpenAPI 3.1 files indexed in [documentation/api/README.md](documentation/api/README.md), including `recommendation.json`. |
 | 5 | End-to-end registration, activity, missed/completed, analytics and recommendation walkthrough | [User walkthrough](documentation/USER-WALKTHROUGH.md) with [local and cloud screenshots](documentation/review/README.md). The verified AWS walkthrough includes one synthetic challenge-fixture duplication caveat documented in the guide. |
-| 6 | Network architecture diagram | [Verified AWS topology](documentation/architecture/03-aws-deployment.svg); optional CloudFront and conceptual diagrams are labeled in the [architecture index](documentation/architecture/README.md). |
-| 7 | Cloud deployment documentation and actual AWS screenshots | [AWS runbook](documentation/deployment/aws-deployment.md), [CLI verification](documentation/deployment/verification-2026-12-19.md) and [redacted Console evidence](documentation/deployment/evidence/README.md). Screenshot-only gaps are distinguished from CLI verification. |
+| 6 | Network architecture diagram | [Verified AWS topology](documentation/architecture/03-aws-deployment.png); optional CloudFront and conceptual diagrams are labeled in the [architecture index](documentation/architecture/README.md). |
+| 7 | Cloud deployment documentation and actual AWS screenshots | [AWS runbook](documentation/deployment/aws-deployment.md), [CLI verification](documentation/deployment/verification-2026-12-19.md) and [AWS Console screenshots](documentation/deployment/evidence/README.md). Screenshot-only gaps are distinguished from CLI verification. |
 | 8 | 5–10 minute demo recording with transcript | [HabitLoop-Demonstration.mp4](HabitLoop-Demonstration.mp4) is about 8 minutes 18 seconds; see [transcript](HabitLoop-Video-Transcript.txt). The video includes full, unredacted AWS Console pages with the actual Console username as requested; shareable stills separately mask account/resource IDs. No passwords or secret values are included. |
 
 ## Run locally
@@ -119,7 +119,7 @@ The implementation review identified improvements to community membership, monit
 
 The corrected source passed `npm run check`, all six unit tests, all five browser tests against a fresh isolated Docker Compose stack, and `npm run aws:check` for both AWS delivery profiles.
 
-For configuration and operating instructions, see [the deployment notes](documentation/deployment/aws-deployment.md#implementation-review-and-corrections). Keep `.aws.env`, credentials and private raw evidence outside the submitted source package.
+For configuration and operating instructions, see [the deployment notes](documentation/deployment/aws-deployment.md#implementation-review-and-corrections). Keep `.aws.env`, credentials and private recordings outside the submitted source package.
 
 ## Documentation and artifacts
 
@@ -140,7 +140,7 @@ The Markdown report and 16-page PDF export accompany the demonstration. The subm
 ### Submission checklist
 
 - [x] Source, six API contracts, architecture diagrams, Docker Compose guide and walkthrough are present.
-- [x] AWS runbook, verification record and sanitized Console screenshots are present; see the screenshot-specific limitations in the evidence index.
+- [x] AWS runbook, verification record and original AWS Console screenshots are present; see the screenshot-specific limitations in the evidence index.
 - [x] Demonstration video, transcript, case-study Markdown and PDF export are present for review.
 - [x] Review of the current source and documentation, organized into related Git commits.
 - [ ] OneDrive upload and submission form are handled separately.
@@ -173,4 +173,4 @@ HabitLoop-Demonstration.mp4    Final 8:18 demonstration video
 HabitLoop-Video-Transcript.txt Video transcript
 ```
 
-Credentials, raw AWS evidence, recordings and private assignment working files are kept outside the public source package.
+Credentials, unpublished recordings and private assignment working files are kept outside the public source package. Original AWS Console screenshots are included under `documentation/deployment/evidence/`.

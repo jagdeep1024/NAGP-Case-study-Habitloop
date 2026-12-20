@@ -140,9 +140,9 @@ An earlier internet-facing ALB remains provisioned from the original delivery pa
 
 The assignment asks for S3 frontend hosting with global low-latency delivery. The demo meets the S3 hosting requirement but does **not** meet the global edge-delivery portion: CloudFront access was declined for this account pending additional billing history. No CloudFront distribution serves the deployment. Regional API Gateway provides HTTPS and browser caching for versioned assets, but it does not provide CloudFront global edge caching or worldwide points of presence. The CloudFront diagram is the proposed target for an eligible account; the regional deployment is the verified alternative and its delivery limitation remains explicit.
 
-![Sanitized API Gateway VPC Link status and subnet placement.](deployment/evidence/03-api-vpc-links.png)
+![Original API Gateway VPC Link status and subnet placement.](deployment/evidence/03-api-vpc-links.png)
 
-*Figure 4. Reviewed AWS Console evidence for the available VPC Link. Identifiers are masked in the shareable evidence image.*
+*Figure 4. Reviewed AWS Console evidence for the available VPC Link.*
 
 ### 4.2 Deployment, configuration, and access
 

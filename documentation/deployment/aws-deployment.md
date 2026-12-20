@@ -89,4 +89,4 @@ aws apigatewayv2 get-vpc-links --profile "$AWS_PROFILE" --region ap-south-1 \
 curl -fsS --max-time 35 https://<regional-api-host>/health
 ```
 
-The public evidence index contains sanitized screenshots only. Raw recordings and user-specific material stay outside the repository; see the [review gallery](../review/README.md) for the included walkthrough stills.
+The evidence index contains the original AWS Console screenshots. Raw recordings and user-specific material stay outside the repository; see the [review gallery](../review/README.md) for the included walkthrough stills.
